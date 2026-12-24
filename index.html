@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ติวสอบ 40101</title>
-<meta name="claude:search" content="สรุปและแบบทดสอบเตรียมสอบวิชา 40101 ความรู้เบื้องต้นเกี่ยวกับกฎหมายทั่วไป มสธ. หน่วยที่ 1–5 มีสรุปตามผลลัพธ์การเรียนรู้ จุดหลอก แบบทดสอบก่อนเรียนและหลังเรียนพร้อมเฉลย ข้อเก็ง และสอบจำลอง">
+<meta name="claude:search" content="สรุปและแบบทดสอบเตรียมสอบวิชา 40101 ความรู้เบื้องต้นเกี่ยวกับกฎหมายทั่วไป มสธ. หน่วยที่ 1–10 มีสรุปตามผลลัพธ์การเรียนรู้ จุดหลอก แบบทดสอบก่อนเรียนและหลังเรียนพร้อมเฉลย ข้อเก็ง และสอบจำลอง">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,6 +88,11 @@ details p{margin:0 0 14px;padding-left:1.1em}
 <script src="data/u3.js"></script>
 <script src="data/u4.js"></script>
 <script src="data/u5.js"></script>
+<script src="data/u6.js"></script>
+<script src="data/u7.js"></script>
+<script src="data/u8.js"></script>
+<script src="data/u9.js"></script>
+<script src="data/u10.js"></script>
 <script>
 {
 const U = window.UNITS.sort((a, b) => a.no - b.no), KEY = 'law40101-v1', L = ['ก', 'ข', 'ค', 'ง', 'จ'];
@@ -119,23 +124,23 @@ function start(list, title, exam) {
 function go(h) { if (location.hash === '#' + h) render(); else location.hash = h; }
 
 function home() {
-  where.textContent = 'หน่วยที่ 1–5';
+  where.textContent = 'หน่วยที่ 1–10';
   const days = Math.ceil((new Date(2027, 1, 7) - new Date()) / 864e5), w = wrong().length, z = S.quiz;
   app.innerHTML = `<h1 tabindex="-1">ความรู้เบื้องต้นเกี่ยวกับกฎหมายทั่วไป</h1>
   <p class="mute">${days > 0 ? `เหลืออีก ${days} วัน ถึงวันสอบ 7–8 ก.พ. 2570` : 'ขอให้สอบผ่านฉลุย'}</p>
   ${z && !z.end ? `<div class="grid"><button class="primary" data-go="quiz">ทำต่อ: ${esc(z.title)}<small>ถึงข้อ ${z.i + 1} จาก ${z.ids.length}</small></button></div>` : ''}
   <section class="box"><h2>เวลาน้อย อ่านตามนี้</h2><ol>
   <li>อ่านแถบไฮไลต์กับจุดหลอกของหน่วย ราว 10 นาที</li>
-  <li>ทำก่อนเรียนและหลังเรียน 20 ข้อ เพราะเป็นข้อจากแบบฝึกปฏิบัติของวิชา</li>
+  <li>หน่วย 1–5 ทำก่อนเรียนและหลังเรียน 20 ข้อก่อน เพราะเป็นข้อจากแบบฝึกปฏิบัติของวิชา (หน่วย 6–10 ยังไม่มีชุดนี้)</li>
   <li>ทำชุดตามผลลัพธ์และข้อเก็ง แล้วกลับมาทวนเฉพาะข้อที่ผิด</li></ol></section>
   <h2>เลือกหน่วย</h2>
   ${U.map(u => { const t = stat(ids(u.no)); return `<button class="unit" data-go="u${u.no}"><b>${u.no}</b><span><strong>${esc(u.title)}</strong><small>${esc(u.gist)}</small></span><span>${t.done ? `ถูก ${t.ok}/${t.done}` : 'ยังไม่ทำ'}</span></button>`; }).join('')}
   <h2>สอบรวมทุกหน่วย</h2>
   <p class="mute">สุ่มจากทุกหน่วยเท่าๆ กัน และดูเฉลยตอนจบ</p>
-  <div class="grid"><button data-mock="6">สอบจำลอง 30 ข้อ<small>หน่วยละ 6 ข้อ</small></button><button data-mock="12">สอบจำลอง 60 ข้อ<small>หน่วยละ 12 ข้อ</small></button>
+  <div class="grid"><button data-mock="3">สอบจำลอง 30 ข้อ<small>หน่วยละ 3 ข้อ</small></button><button data-mock="6">สอบจำลอง 60 ข้อ<small>หน่วยละ 6 ข้อ</small></button>
   <button data-wrong ${w ? '' : 'disabled'}>ทวนข้อที่ผิด<small>${w ? `ค้างอยู่ ${w} ข้อ` : 'ยังไม่มีข้อผิดค้างอยู่'}</small></button></div>
   <h2>ที่มาของข้อสอบ</h2>
-  <p>ข้อก่อนเรียนและหลังเรียนคัดจากแบบฝึกปฏิบัติ 40101 ส่วนชุดตามผลลัพธ์และข้อเก็งแต่งขึ้นใหม่จากเนื้อหาและแนวตอบกิจกรรมในเอกสารการสอน เพื่ออุดประเด็นที่แบบฝึกยังไม่ถาม จึงไม่ใช่ข้อสอบจริง</p>`;
+  <p>ข้อก่อนเรียนและหลังเรียนของหน่วย 1–5 คัดจากแบบฝึกปฏิบัติ 40101 หน่วย 6–10 ยังไม่มีข้อจากแบบฝึก ส่วนชุดตามผลลัพธ์และข้อเก็งแต่งขึ้นใหม่จากเนื้อหาและแนวตอบกิจกรรมในเอกสารการสอน เพื่ออุดประเด็นที่แบบฝึกยังไม่ถาม จึงไม่ใช่ข้อสอบจริง</p>`;
 }
 
 function unit(u, tab) {
@@ -147,7 +152,7 @@ function unit(u, tab) {
   <h2>จุดหลอกที่ต้องระวัง</h2><ul>${u.traps.map(x => `<li>${hl(x)}</li>`).join('')}</ul>
   <div class="grid"><button class="primary" data-go="u${u.no}-quiz">ไปทำแบบทดสอบ</button></div>`;
   const row = (s, name, note) => { const t = stat(ids(u.no, s)); return `<button data-set="${s || 'all'}">${name}<small>${note}<br>${t.done ? `ถูก ${t.ok} จากที่ทำ ${t.done} ข้อ` : 'ยังไม่ทำ'}</small></button>`; };
-  const quiz = `<p class="mute">เฉลยทันทีทุกข้อ พร้อมเหตุผลสั้นๆ</p><div class="grid">${row('pre', 'ก่อนเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ')}${row('post', 'หลังเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ')}${row('goal', `ตามผลลัพธ์ ${u.goal.length} ข้อ`, 'แนวก่อนและหลังเรียน แต่งใหม่ให้ครบทุกผลลัพธ์')}${row('pred', `ข้อเก็ง ${u.pred.length} ข้อ`, 'แต่งใหม่จากเนื้อหาในเล่ม')}${row('', `ทำรวด ${ids(u.no).length} ข้อ`, 'ครบทุกชุดของหน่วยนี้')}</div>`;
+  const quiz = `<p class="mute">เฉลยทันทีทุกข้อ พร้อมเหตุผลสั้นๆ${u.pre.length ? '' : ' หน่วยนี้ยังไม่มีข้อก่อนเรียนและหลังเรียนจากแบบฝึกปฏิบัติ'}</p><div class="grid">${u.pre.length ? row('pre', 'ก่อนเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ') + row('post', 'หลังเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ') : ''}${row('goal', `ตามผลลัพธ์ ${u.goal.length} ข้อ`, 'แนวก่อนและหลังเรียน แต่งใหม่ให้ครบทุกผลลัพธ์')}${row('pred', `ข้อเก็ง ${u.pred.length} ข้อ`, 'แต่งใหม่จากเนื้อหาในเล่ม')}${row('', `ทำรวด ${ids(u.no).length} ข้อ`, 'ครบทุกชุดของหน่วยนี้')}</div>`;
   const nx = U.find(x => x.no === u.no + 1);
   app.innerHTML = `<h1 tabindex="-1">${esc(u.title)}</h1><nav class="tabs" aria-label="ส่วนของหน่วย"><button data-go="u${u.no}" aria-pressed="${!tab}">สรุป</button><button data-go="u${u.no}-quiz" aria-pressed="${!!tab}">แบบทดสอบ</button></nav>${tab ? quiz : sum}${nx ? `<p><a href="#u${nx.no}">หน่วยถัดไป: ${esc(nx.title)}</a></p>` : ''}`;
   app.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { const s = b.dataset.set; start(ids(u.no, s === 'all' ? '' : s), `หน่วยที่ ${u.no} ${s === 'all' ? 'ครบทุกชุด' : NAME[s]}`); });
