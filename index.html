@@ -25,6 +25,8 @@ h1,h2,h3,button,.bar,.tabs{font-family:var(--head)}
 h1,h2,h3{line-height:1.4;margin:0;text-wrap:balance}
 h1{font-size:clamp(1.6rem,5vw,2.1rem);font-weight:700}
 h2{font-size:1.25rem;font-weight:700;margin:2.2rem 0 .6rem}
+.part{margin-top:2.8rem;padding:.55rem .9rem;background:var(--soft);border-radius:10px;color:var(--main)}
+.sub{font-size:1.15rem;font-weight:700;margin:1.7rem 0 .5rem}
 p{margin:.4rem 0}
 mark{background:var(--hl);color:var(--hlink);padding:.05em .2em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 a{color:var(--main)}
@@ -153,7 +155,7 @@ function unit(u, tab) {
   const sum = `<section class="box"><h2>สอบแล้วต้องทำได้</h2><ul>${u.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul></section>
   <h2>ตอบผลลัพธ์รายตอนให้ได้</h2><p class="mute">ลองตอบเองก่อน แล้วแตะเพื่อดูคำตอบย่อ</p>
   ${u.out.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${hl(b)}</p></details>`).join('')}
-  ${u.sum.map(b => `<h2>${hl(b.h)}</h2>` + (b.t ? `<div class="scroll"><table><thead><tr>${b.t[0].map(c => `<th scope="col">${hl(c)}</th>`).join('')}</tr></thead><tbody>${b.t.slice(1).map(r => `<tr>${r.map(c => `<td>${hl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '') + (b.b ? `<ul>${b.b.map(x => `<li>${hl(x)}</li>`).join('')}</ul>` : '')).join('')}
+  ${u.sum.map(b => (b.p ? `<h2 class="part">${esc(b.p)}</h2>` : '') + (u.sum[0].p ? `<h3 class="sub">${hl(b.h)}</h3>` : `<h2>${hl(b.h)}</h2>`) + (b.t ? `<div class="scroll"><table><thead><tr>${b.t[0].map(c => `<th scope="col">${hl(c)}</th>`).join('')}</tr></thead><tbody>${b.t.slice(1).map(r => `<tr>${r.map(c => `<td>${hl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '') + (b.b ? `<ul>${b.b.map(x => `<li>${hl(x)}</li>`).join('')}</ul>` : '')).join('')}
   <h2>จุดหลอกที่ต้องระวัง</h2><ul>${u.traps.map(x => `<li>${hl(x)}</li>`).join('')}</ul>
   <div class="grid"><button class="primary" data-go="u${u.no}-quiz">ไปทำแบบทดสอบ</button></div>`;
   const row = (s, name, note) => { const t = stat(ids(u.no, s)); return `<button data-set="${s || 'all'}">${name}<small>${note}<br>${t.done ? `ถูก ${t.ok} จากที่ทำ ${t.done} ข้อ` : 'ยังไม่ทำ'}</small></button>`; };
