@@ -2,8 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>ติวสอบ มสธ. 40101 และ 41214</title>
-<meta name="claude:search" content="สรุปและแบบทดสอบเตรียมสอบวิชา 40101 ความรู้เบื้องต้นเกี่ยวกับกฎหมายทั่วไป มสธ. หน่วยที่ 1–15 มีสรุปตามผลลัพธ์การเรียนรู้ จุดหลอก แบบทดสอบก่อนเรียนและหลังเรียนพร้อมเฉลย ข้อเก็ง และสอบจำลอง และวิชา 41214 กฎหมายแพ่งว่าด้วยบุคคล นิติกรรม และหนี้ มีสรุป ข้อปรนัย และฝึกเขียนตอบข้อวินิจฉัย">
+<title>ติวสอบ มสธ. 40101 41214 และ 10151</title>
+<meta name="claude:search" content="สรุปและแบบทดสอบเตรียมสอบวิชา 40101 ความรู้เบื้องต้นเกี่ยวกับกฎหมายทั่วไป มสธ. หน่วยที่ 1–15 มีสรุปตามผลลัพธ์การเรียนรู้ จุดหลอก แบบทดสอบก่อนเรียนและหลังเรียนพร้อมเฉลย ข้อเก็ง และสอบจำลอง และวิชา 41214 กฎหมายแพ่งว่าด้วยบุคคล นิติกรรม และหนี้ มีสรุป ข้อปรนัย และฝึกเขียนตอบข้อวินิจฉัย และวิชา 10151 ไทยศึกษา สรุปและข้อสอบเฉพาะเรื่องที่อาจารย์เน้น">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -121,14 +121,30 @@ textarea{width:100%;min-height:9rem;font:400 1rem/1.7 var(--body);color:inherit;
 <script src="data/c13.js"></script>
 <script src="data/c14.js"></script>
 <script src="data/c15.js"></script>
+<script src="data/t1.js"></script>
+<script src="data/t2.js"></script>
+<script src="data/t3.js"></script>
+<script src="data/t4.js"></script>
+<script src="data/t5.js"></script>
+<script src="data/t6.js"></script>
+<script src="data/t7.js"></script>
+<script src="data/t8.js"></script>
+<script src="data/t9.js"></script>
+<script src="data/t10.js"></script>
+<script src="data/t11.js"></script>
+<script src="data/t12.js"></script>
+<script src="data/t13.js"></script>
+<script src="data/t14.js"></script>
+<script src="data/t15.js"></script>
 <script>
 {
 const SUB = {
   a: { code: '40101', short: 'กฎหมายเบื้องต้น', name: 'ความรู้เบื้องต้นเกี่ยวกับกฎหมายทั่วไป', home: 'home', units: window.UNITS || [] },
-  c: { code: '41214', short: 'บุคคล นิติกรรม หนี้', name: 'กฎหมายแพ่งว่าด้วยบุคคล นิติกรรม และหนี้', home: 'civil', units: window.CIVIL || [] }
+  c: { code: '41214', short: 'บุคคล นิติกรรม หนี้', name: 'กฎหมายแพ่งว่าด้วยบุคคล นิติกรรม และหนี้', home: 'civil', units: window.CIVIL || [] },
+  t: { code: '10151', short: 'ไทยศึกษา', name: 'ไทยศึกษา', home: 'thai', units: window.THAI || [] }
 };
 for (const s in SUB) { SUB[s].units.sort((a, b) => a.no - b.no); for (const u of SUB[s].units) { u.sub = s; u.k = (s === 'a' ? '' : s) + u.no; } }
-const ALL = [...SUB.a.units, ...SUB.c.units], KEY = 'law40101-v1', L = ['ก', 'ข', 'ค', 'ง', 'จ'];
+const ALL = [...SUB.a.units, ...SUB.c.units, ...SUB.t.units], KEY = 'law40101-v1', L = ['ก', 'ข', 'ค', 'ง', 'จ'];
 const NAME = { pre: 'ก่อนเรียน', post: 'หลังเรียน', pred: 'ข้อเก็ง', goal: 'ตามผลลัพธ์', clip: 'จากคลิป' }, SETS = ['pre', 'post', 'goal', 'pred', 'clip'];
 const Q = {};
 for (const u of ALL) for (const s of SETS) (u[s] || []).forEach((q, i) => {
@@ -162,7 +178,7 @@ function start(list, title, exam) {
 function go(h) { if (location.hash === '#' + h) render(); else location.hash = h; }
 
 function home() {
-  const U = sub().units, civil = S.sub === 'c', eAll = Object.keys(ES).filter(id => ES[id].sub === S.sub), eOk = eAll.filter(id => (S.es[id] || {}).ok).length;
+  const U = sub().units, civil = S.sub === 'c', thai = S.sub === 't', eAll = Object.keys(ES).filter(id => ES[id].sub === S.sub), eOk = eAll.filter(id => (S.es[id] || {}).ok).length;
   where.textContent = `หน่วยที่ 1–${U.length}`;
   const days = Math.ceil((new Date(2027, 1, 7) - new Date()) / 864e5), w = wrong().length, z = S.quiz;
   app.innerHTML = `<nav class="tabs" style="margin:0 0 18px" aria-label="เลือกวิชา">${Object.keys(SUB).map(s => `<button data-go="${SUB[s].home}" aria-pressed="${s === S.sub}">${SUB[s].code}<br><small>${SUB[s].short}</small></button>`).join('')}</nav>
@@ -171,7 +187,8 @@ function home() {
   ${z && !z.end && Q[z.ids[0]].sub === S.sub ? `<div class="grid"><button class="primary" data-go="quiz">ทำต่อ: ${esc(z.title)}<small>ถึงข้อ ${z.i + 1} จาก ${z.ids.length}</small></button></div>` : ''}
   <section class="box"><h2>เวลาน้อย อ่านตามนี้</h2><ol>
   <li>อ่านแถบไฮไลต์กับจุดหลอกของหน่วย ราว 10 นาที</li>
-  ${civil ? `<li>ทำก่อนเรียนและหลังเรียน 20 ข้อก่อน เพราะเป็นข้อจากแบบฝึกปฏิบัติของวิชา มีครบทุกหน่วย</li>
+  ${thai ? `<li>ทำข้อสอบของหน่วยนั้น 10 ข้อทันที แล้วทวนเฉพาะข้อที่ผิด</li>
+  <li>ครบทุกหน่วยแล้ว ลองสอบจำลอง 120 ข้อ หน่วยละ 8 ข้อเท่าข้อสอบจริง</li></ol><p>อาจารย์ผู้ติวบอกว่า ข้อสอบมี 120 ข้อ เรียงตามหน่วย ผ่านที่ 72 คะแนน และมีคะแนนกิจกรรมช่วยได้ถึง 20 คะแนน</p></section>` : civil ? `<li>ทำก่อนเรียนและหลังเรียน 20 ข้อก่อน เพราะเป็นข้อจากแบบฝึกปฏิบัติของวิชา มีครบทุกหน่วย</li>
   <li>ทำชุดอื่นต่อ แล้วทวนเฉพาะข้อที่ผิด</li>
   <li>ฝึกข้อเขียน ร่างคำตอบเองก่อนเปิดเฉลย ให้ครบ 3 ส่วน คือ หลักกฎหมาย วินิจฉัย และสรุป</li></ol></section>` : `<li>ทำก่อนเรียนและหลังเรียน 20 ข้อก่อน เพราะเป็นข้อจากแบบฝึกปฏิบัติของวิชา มีครบทุกหน่วย</li>
   <li>ทำชุดตามผลลัพธ์และข้อเก็ง แล้วกลับมาทวนเฉพาะข้อที่ผิด</li></ol></section>`}
@@ -180,10 +197,10 @@ function home() {
   ${U.map(u => { const t = stat(ids(u.k)); return `<button class="unit" data-go="u${u.k}"><b>${u.no}</b><span><strong>${esc(u.title)}</strong><small>${esc(u.gist)}</small></span><span>${t.done ? `ถูก ${t.ok}/${t.done}` : 'ยังไม่ทำ'}</span></button>`; }).join('')}
   <h2>สอบรวมทุกหน่วย</h2>
   <p class="mute">สุ่มจากทุกหน่วยเท่าๆ กัน และดูเฉลยตอนจบ</p>
-  <div class="grid"><button data-mock="2">สอบจำลอง ${2 * U.length} ข้อ<small>หน่วยละ 2 ข้อ</small></button><button data-mock="4">สอบจำลอง ${4 * U.length} ข้อ<small>หน่วยละ 4 ข้อ</small></button>
+  <div class="grid"><button data-mock="2">สอบจำลอง ${2 * U.length} ข้อ<small>หน่วยละ 2 ข้อ</small></button><button data-mock="4">สอบจำลอง ${4 * U.length} ข้อ<small>หน่วยละ 4 ข้อ</small></button>${thai ? `<button data-mock="8">สอบจำลอง ${8 * U.length} ข้อ<small>หน่วยละ 8 ข้อ เรียงตามหน่วย</small></button>` : ''}
   <button data-wrong ${w ? '' : 'disabled'}>ทวนข้อที่ผิด<small>${w ? `ค้างอยู่ ${w} ข้อ` : 'ยังไม่มีข้อผิดค้างอยู่'}</small></button></div>
   <h2>ที่มาของข้อสอบ</h2>
-  <p>${civil ? 'ข้อก่อนเรียนและหลังเรียนทั้ง 15 หน่วยคัดจากแบบฝึกปฏิบัติ 41214 คำตอบตรงตามเฉลยในแบบฝึก ยกเว้นข้อที่เฉลยน่าจะพิมพ์ผิด ซึ่งมีหมายเหตุกำกับไว้ ส่วนเหตุผลสั้นๆ เขียนขึ้นใหม่ ข้อชุดอื่นและข้อเขียนแต่งขึ้นใหม่จากเอกสารการสอน คลิปสอนของ มสธ. และประมวลกฎหมายแพ่งและพาณิชย์ จึงไม่ใช่ข้อสอบจริง ตัวบทในเฉลยเป็นใจความย่อ ก่อนสอบควรอ่านถ้อยคำเต็มในประมวลด้วย' : 'ข้อก่อนเรียนและหลังเรียนทั้ง 15 หน่วยคัดจากแบบฝึกปฏิบัติ 40101 คำตอบตรงตามเฉลยในแบบฝึก ส่วนเหตุผลสั้นๆ เขียนขึ้นใหม่ ชุดจากคลิป แต่งขึ้นใหม่จากเรื่องที่อาจารย์เน้นในคลิปสอนของ มสธ. ส่วนชุดตามผลลัพธ์และข้อเก็งแต่งขึ้นใหม่จากเนื้อหาและแนวตอบกิจกรรมในเอกสารการสอน เพื่ออุดประเด็นที่แบบฝึกยังไม่ถาม จึงไม่ใช่ข้อสอบจริง'}</p>`;
+  <p>${thai ? 'สรุปและข้อสอบวิชานี้มีเฉพาะเรื่องที่อาจารย์เน้นในคลิปติวเข้มไทยศึกษา ภาค 1/2569 สำหรับสอบเดือน ก.พ. 2570 ข้อเท็จจริงส่วนใหญ่ตรวจกับเอกสารการสอนแล้ว ข้อสอบทุกข้อแต่งขึ้นใหม่ จึงไม่ใช่ข้อสอบจริง และเรื่องที่ไม่ได้อยู่ในนี้ก็ยังอาจออกสอบได้' : civil ? 'ข้อก่อนเรียนและหลังเรียนทั้ง 15 หน่วยคัดจากแบบฝึกปฏิบัติ 41214 คำตอบตรงตามเฉลยในแบบฝึก ยกเว้นข้อที่เฉลยน่าจะพิมพ์ผิด ซึ่งมีหมายเหตุกำกับไว้ ส่วนเหตุผลสั้นๆ เขียนขึ้นใหม่ ข้อชุดอื่นและข้อเขียนแต่งขึ้นใหม่จากเอกสารการสอน คลิปสอนของ มสธ. และประมวลกฎหมายแพ่งและพาณิชย์ จึงไม่ใช่ข้อสอบจริง ตัวบทในเฉลยเป็นใจความย่อ ก่อนสอบควรอ่านถ้อยคำเต็มในประมวลด้วย' : 'ข้อก่อนเรียนและหลังเรียนทั้ง 15 หน่วยคัดจากแบบฝึกปฏิบัติ 40101 คำตอบตรงตามเฉลยในแบบฝึก ส่วนเหตุผลสั้นๆ เขียนขึ้นใหม่ ชุดจากคลิป แต่งขึ้นใหม่จากเรื่องที่อาจารย์เน้นในคลิปสอนของ มสธ. ส่วนชุดตามผลลัพธ์และข้อเก็งแต่งขึ้นใหม่จากเนื้อหาและแนวตอบกิจกรรมในเอกสารการสอน เพื่ออุดประเด็นที่แบบฝึกยังไม่ถาม จึงไม่ใช่ข้อสอบจริง'}</p>`;
 }
 
 function unit(u, tab) {
@@ -196,7 +213,7 @@ function unit(u, tab) {
   <h2>จุดหลอกที่ต้องระวัง</h2><ul>${u.traps.map(x => `<li>${hl(x)}</li>`).join('')}</ul>
   <div class="grid"><button class="primary" data-go="u${u.k}-quiz">ไปทำแบบทดสอบ</button></div>`;
   const row = (s, name, note) => { const t = stat(ids(u.k, s)); return `<button data-set="${s || 'all'}">${name}<small>${note}<br>${t.done ? `ถูก ${t.ok} จากที่ทำ ${t.done} ข้อ` : 'ยังไม่ทำ'}</small></button>`; };
-  const quiz = `<p class="mute">เฉลยทันทีทุกข้อ พร้อมเหตุผลสั้นๆ${u.pre.length ? '' : ' หน่วยนี้ยังไม่มีข้อก่อนเรียนและหลังเรียนจากแบบฝึกปฏิบัติ'}</p><div class="grid">${u.pre.length ? row('pre', 'ก่อนเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ') + row('post', 'หลังเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ') : ''}${row('goal', `ตามผลลัพธ์ ${u.goal.length} ข้อ`, 'แนวก่อนและหลังเรียน แต่งใหม่ให้ครบทุกผลลัพธ์')}${row('pred', `ข้อเก็ง ${u.pred.length} ข้อ`, 'แต่งใหม่จากเนื้อหาในเล่ม')}${u.clip ? row('clip', `จากคลิป ${u.clip.length} ข้อ`, 'แต่งใหม่จากเรื่องที่อาจารย์เน้นในคลิป มสธ.') : ''}${row('', `ทำรวด ${ids(u.k).length} ข้อ`, 'ครบทุกชุดของหน่วยนี้')}</div>`;
+  const quiz = `<p class="mute">เฉลยทันทีทุกข้อ พร้อมเหตุผลสั้นๆ</p><div class="grid">${u.pre.length ? row('pre', 'ก่อนเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ') + row('post', 'หลังเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ') : ''}${u.goal.length ? row('goal', `ตามผลลัพธ์ ${u.goal.length} ข้อ`, 'แนวก่อนและหลังเรียน แต่งใหม่ให้ครบทุกผลลัพธ์') : ''}${u.pred.length ? row('pred', `ข้อเก็ง ${u.pred.length} ข้อ`, 'แต่งใหม่จากเนื้อหาในเล่ม') : ''}${u.clip ? row('clip', `จากคลิป ${u.clip.length} ข้อ`, 'แต่งใหม่จากเรื่องที่อาจารย์เน้นในคลิป มสธ.') : ''}${u.pre.length ? row('', `ทำรวด ${ids(u.k).length} ข้อ`, 'ครบทุกชุดของหน่วยนี้') : ''}</div>`;
   const nx = SUB[u.sub].units.find(x => x.no === u.no + 1);
   app.innerHTML = `<h1 tabindex="-1">${esc(u.title)}</h1><nav class="tabs" aria-label="ส่วนของหน่วย"><button data-go="u${u.k}" aria-pressed="${!tab}">สรุป</button><button data-go="u${u.k}-quiz" aria-pressed="${tab === '-quiz'}">แบบทดสอบ</button>${u.essay ? `<button data-go="u${u.k}-essay" aria-pressed="${tab === '-essay'}">ข้อเขียน</button>` : ''}</nav>${tab === '-quiz' ? quiz : tab ? essay() : sum}${nx ? `<p><a href="#u${nx.k}">หน่วยถัดไป: ${esc(nx.title)}</a></p>` : ''}`;
   app.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { const s = b.dataset.set; start(ids(u.k, s === 'all' ? '' : s), `หน่วยที่ ${u.no} ${s === 'all' ? 'ครบทุกชุด' : NAME[s]}`); });
@@ -266,16 +283,16 @@ function result() {
 
 function top0() { scrollTo(0, 0); const h = app.querySelector('h1'); if (h) h.focus({ preventScroll: true }); }
 function render() {
-  const h = location.hash.slice(1), m = /^u(c?\d+)(-quiz|-essay)?$/.exec(h), u = m && uOf(m[1]);
+  const h = location.hash.slice(1), m = /^u([ct]?\d+)(-quiz|-essay)?$/.exec(h), u = m && uOf(m[1]);
   if (u) { use(u.sub); unit(u, m[2] === '-essay' && !u.essay ? '' : m[2]); }
   else if (h === 'quiz') { use(S.quiz ? Q[S.quiz.ids[0]].sub : S.sub); quiz(); }
   else if (h === 'civil-essay') { use('c'); essays(); }
-  else { use(h === 'civil' ? 'c' : h === 'home' ? 'a' : S.sub); home(); }
+  else { use(h === 'civil' ? 'c' : h === 'thai' ? 't' : h === 'home' ? 'a' : S.sub); home(); }
 }
 app.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.go) go(b.dataset.go);
-  else if (b.dataset.mock) { const n = +b.dataset.mock; start(mix(sub().units.flatMap(u => mix(ids(u.k)).slice(0, n))), `${sub().code} สอบจำลอง ${n * sub().units.length} ข้อ`, true); }
+  else if (b.dataset.mock) { const n = +b.dataset.mock; const l = sub().units.flatMap(u => mix(ids(u.k)).slice(0, n)); start(n === 8 ? l : mix(l), `${sub().code} สอบจำลอง ${n * sub().units.length} ข้อ`, true); }
   else if ('wrong' in b.dataset) start(mix(wrong()), 'ทวนข้อที่ผิด');
 });
 addEventListener('hashchange', () => { render(); top0(); });
