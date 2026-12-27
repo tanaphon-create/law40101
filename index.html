@@ -115,6 +115,11 @@ textarea{width:100%;min-height:9rem;font:400 1rem/1.7 var(--body);color:inherit;
 <script src="data/c8.js"></script>
 <script src="data/c9.js"></script>
 <script src="data/c10.js"></script>
+<script src="data/c11.js"></script>
+<script src="data/c12.js"></script>
+<script src="data/c13.js"></script>
+<script src="data/c14.js"></script>
+<script src="data/c15.js"></script>
 <script>
 {
 const SUB = {
@@ -161,7 +166,7 @@ function home() {
   const days = Math.ceil((new Date(2027, 1, 7) - new Date()) / 864e5), w = wrong().length, z = S.quiz;
   app.innerHTML = `<nav class="tabs" style="margin:0 0 18px" aria-label="เลือกวิชา">${Object.keys(SUB).map(s => `<button data-go="${SUB[s].home}" aria-pressed="${s === S.sub}">${SUB[s].code}<br><small>${SUB[s].short}</small></button>`).join('')}</nav>
   <h1 tabindex="-1">${sub().name}</h1>
-  <p class="mute">${civil ? `ตอนนี้มีหน่วยที่ 1–${U.length} จาก 15 หน่วย` : days > 0 ? `เหลืออีก ${days} วัน ถึงวันสอบ 7–8 ก.พ. 2570` : 'ขอให้สอบผ่านฉลุย'}</p>
+  <p class="mute">${days > 0 ? `เหลืออีก ${days} วัน ถึงวันสอบ 7–8 ก.พ. 2570` : 'ขอให้สอบผ่านฉลุย'}</p>
   ${z && !z.end && Q[z.ids[0]].sub === S.sub ? `<div class="grid"><button class="primary" data-go="quiz">ทำต่อ: ${esc(z.title)}<small>ถึงข้อ ${z.i + 1} จาก ${z.ids.length}</small></button></div>` : ''}
   <section class="box"><h2>เวลาน้อย อ่านตามนี้</h2><ol>
   <li>อ่านแถบไฮไลต์กับจุดหลอกของหน่วย ราว 10 นาที</li>
