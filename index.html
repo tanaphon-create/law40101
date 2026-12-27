@@ -2,8 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>ติวสอบ 40101</title>
-<meta name="claude:search" content="สรุปและแบบทดสอบเตรียมสอบวิชา 40101 ความรู้เบื้องต้นเกี่ยวกับกฎหมายทั่วไป มสธ. หน่วยที่ 1–15 มีสรุปตามผลลัพธ์การเรียนรู้ จุดหลอก แบบทดสอบก่อนเรียนและหลังเรียนพร้อมเฉลย ข้อเก็ง และสอบจำลอง">
+<title>ติวสอบ มสธ. 40101 และ 41214</title>
+<meta name="claude:search" content="สรุปและแบบทดสอบเตรียมสอบวิชา 40101 ความรู้เบื้องต้นเกี่ยวกับกฎหมายทั่วไป มสธ. หน่วยที่ 1–15 มีสรุปตามผลลัพธ์การเรียนรู้ จุดหลอก แบบทดสอบก่อนเรียนและหลังเรียนพร้อมเฉลย ข้อเก็ง และสอบจำลอง และวิชา 41214 กฎหมายแพ่งว่าด้วยบุคคล นิติกรรม และหนี้ มีสรุป ข้อปรนัย และฝึกเขียนตอบข้อวินิจฉัย">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,12 +77,17 @@ details p{margin:0 0 14px;padding-left:1.1em}
 .next .primary{flex:1}
 .score{font:700 3rem/1.2 var(--head);font-variant-numeric:tabular-nums;color:var(--main)}
 .rev{border-bottom:1px solid var(--line);padding:16px 0}
+.es{border-bottom:1px solid var(--line);padding:8px 0 20px}
+textarea{width:100%;min-height:9rem;font:400 1rem/1.7 var(--body);color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;resize:vertical}
+.es h4{font:600 1rem/1.5 var(--head);color:var(--main);margin:.8rem 0 .2rem}
+.es label{display:flex;gap:10px;align-items:center;min-height:48px}
+.es input{width:20px;height:20px;accent-color:var(--main)}
 @media (max-width:480px){.wrap{padding:0 16px 56px}.unit{gap:4px 12px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="bar"><a href="#home">ติวสอบ 40101</a><span class="mute" id="where"></span></div>
+<div class="bar"><a href="#home" id="brand">ติวสอบ 40101</a><span class="mute" id="where"></span></div>
 <main id="app"></main>
 </div>
 <script src="data/u1.js"></script>
@@ -100,28 +105,48 @@ details p{margin:0 0 14px;padding-left:1.1em}
 <script src="data/u13.js"></script>
 <script src="data/u14.js"></script>
 <script src="data/u15.js"></script>
+<script src="data/c1.js"></script>
+<script src="data/c2.js"></script>
+<script src="data/c3.js"></script>
+<script src="data/c4.js"></script>
+<script src="data/c5.js"></script>
+<script src="data/c6.js"></script>
+<script src="data/c7.js"></script>
+<script src="data/c8.js"></script>
+<script src="data/c9.js"></script>
+<script src="data/c10.js"></script>
 <script>
 {
-const U = window.UNITS.sort((a, b) => a.no - b.no), KEY = 'law40101-v1', L = ['ก', 'ข', 'ค', 'ง', 'จ'];
+const SUB = {
+  a: { code: '40101', short: 'กฎหมายเบื้องต้น', name: 'ความรู้เบื้องต้นเกี่ยวกับกฎหมายทั่วไป', home: 'home', units: window.UNITS || [] },
+  c: { code: '41214', short: 'บุคคล นิติกรรม หนี้', name: 'กฎหมายแพ่งว่าด้วยบุคคล นิติกรรม และหนี้', home: 'civil', units: window.CIVIL || [] }
+};
+for (const s in SUB) { SUB[s].units.sort((a, b) => a.no - b.no); for (const u of SUB[s].units) { u.sub = s; u.k = (s === 'a' ? '' : s) + u.no; } }
+const ALL = [...SUB.a.units, ...SUB.c.units], KEY = 'law40101-v1', L = ['ก', 'ข', 'ค', 'ง', 'จ'];
 const NAME = { pre: 'ก่อนเรียน', post: 'หลังเรียน', pred: 'ข้อเก็ง', goal: 'ตามผลลัพธ์', clip: 'จากคลิป' }, SETS = ['pre', 'post', 'goal', 'pred', 'clip'];
 const Q = {};
-for (const u of U) for (const s of SETS) (u[s] || []).forEach((q, i) => {
-  const id = `${u.no}-${s}-${i + 1}`;
-  Q[id] = { id, u: u.no, s, n: i + 1, t: q[0], c: q[1], a: q[2], why: q[3], warn: q[4], alt: q[5] || [] };
+for (const u of ALL) for (const s of SETS) (u[s] || []).forEach((q, i) => {
+  const id = `${u.k}-${s}-${i + 1}`;
+  Q[id] = { id, u: u.k, no: u.no, sub: u.sub, s, n: i + 1, t: q[0], c: q[1], a: q[2], why: q[3], warn: q[4], alt: q[5] || [] };
 });
-let S = { ans: {}, quiz: null };
+const ES = {};
+for (const u of ALL) (u.essay || []).forEach((e, i) => { ES[`${u.k}-es-${i + 1}`] = { ...e, u: u.k, no: u.no, sub: u.sub, n: i + 1 }; });
+let S = { ans: {}, quiz: null, es: {}, sub: 'a' };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 if (S.quiz && !S.quiz.ids.every(id => Q[id])) S.quiz = null;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+if (!SUB[S.sub]) S.sub = 'a';
+const uOf = k => ALL.find(x => x.k === k), sub = () => SUB[S.sub];
+const use = s => { if (S.sub !== s) { S.sub = s; save(); } const b = document.getElementById('brand'); b.textContent = 'ติวสอบ ' + SUB[s].code; b.href = '#' + SUB[s].home; };
 const app = document.getElementById('app'), where = document.getElementById('where');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const hl = s => esc(s).replace(/==(.+?)==/g, '<mark>$1</mark>');
 const right = (q, c) => c === q.a || q.alt.includes(c);
-const ids = (no, s) => Object.keys(Q).filter(id => Q[id].u === no && (!s || Q[id].s === s));
-const wrong = () => Object.keys(S.ans).filter(id => Q[id] && !right(Q[id], S.ans[id]));
+const ids = (k, s) => Object.keys(Q).filter(id => Q[id].u === k && (!s || Q[id].s === s));
+const wrong = () => Object.keys(S.ans).filter(id => Q[id] && Q[id].sub === S.sub && !right(Q[id], S.ans[id]));
 const stat = list => { const d = list.filter(id => id in S.ans); return { done: d.length, ok: d.filter(id => right(Q[id], S.ans[id])).length, all: list.length }; };
 const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const src = q => `หน่วยที่ ${q.u} · ${q.s === 'pred' ? 'ข้อเก็ง' : q.s === 'clip' ? 'ข้อสอบจากคลิป' : q.s === 'goal' ? 'แนวแบบฝึกตามผลลัพธ์' : 'แบบทดสอบ' + NAME[q.s]} ข้อ ${q.n}`;
+const src = q => `หน่วยที่ ${q.no} · ${q.s === 'pred' ? 'ข้อเก็ง' : q.s === 'clip' ? 'ข้อสอบจากคลิป' : q.s === 'goal' ? 'แนวแบบฝึกตามผลลัพธ์' : 'แบบทดสอบ' + NAME[q.s]} ข้อ ${q.n}`;
 const keyText = q => [q.a, ...q.alt].map(i => L[i] + '.').join(' หรือ ');
 
 function start(list, title, exam) {
@@ -131,38 +156,64 @@ function start(list, title, exam) {
 function go(h) { if (location.hash === '#' + h) render(); else location.hash = h; }
 
 function home() {
-  where.textContent = 'หน่วยที่ 1–15';
+  const U = sub().units, civil = S.sub === 'c', eAll = Object.keys(ES).filter(id => ES[id].sub === S.sub), eOk = eAll.filter(id => (S.es[id] || {}).ok).length;
+  where.textContent = `หน่วยที่ 1–${U.length}`;
   const days = Math.ceil((new Date(2027, 1, 7) - new Date()) / 864e5), w = wrong().length, z = S.quiz;
-  app.innerHTML = `<h1 tabindex="-1">ความรู้เบื้องต้นเกี่ยวกับกฎหมายทั่วไป</h1>
-  <p class="mute">${days > 0 ? `เหลืออีก ${days} วัน ถึงวันสอบ 7–8 ก.พ. 2570` : 'ขอให้สอบผ่านฉลุย'}</p>
-  ${z && !z.end ? `<div class="grid"><button class="primary" data-go="quiz">ทำต่อ: ${esc(z.title)}<small>ถึงข้อ ${z.i + 1} จาก ${z.ids.length}</small></button></div>` : ''}
+  app.innerHTML = `<nav class="tabs" style="margin:0 0 18px" aria-label="เลือกวิชา">${Object.keys(SUB).map(s => `<button data-go="${SUB[s].home}" aria-pressed="${s === S.sub}">${SUB[s].code}<br><small>${SUB[s].short}</small></button>`).join('')}</nav>
+  <h1 tabindex="-1">${sub().name}</h1>
+  <p class="mute">${civil ? `ตอนนี้มีหน่วยที่ 1–${U.length} จาก 15 หน่วย` : days > 0 ? `เหลืออีก ${days} วัน ถึงวันสอบ 7–8 ก.พ. 2570` : 'ขอให้สอบผ่านฉลุย'}</p>
+  ${z && !z.end && Q[z.ids[0]].sub === S.sub ? `<div class="grid"><button class="primary" data-go="quiz">ทำต่อ: ${esc(z.title)}<small>ถึงข้อ ${z.i + 1} จาก ${z.ids.length}</small></button></div>` : ''}
   <section class="box"><h2>เวลาน้อย อ่านตามนี้</h2><ol>
   <li>อ่านแถบไฮไลต์กับจุดหลอกของหน่วย ราว 10 นาที</li>
-  <li>ทำก่อนเรียนและหลังเรียน 20 ข้อก่อน เพราะเป็นข้อจากแบบฝึกปฏิบัติของวิชา มีครบทุกหน่วย</li>
-  <li>ทำชุดตามผลลัพธ์และข้อเก็ง แล้วกลับมาทวนเฉพาะข้อที่ผิด</li></ol></section>
+  ${civil ? `<li>ทำข้อปรนัยเพื่อเช็กว่าแม่นตัวบทหรือยัง</li>
+  <li>ฝึกข้อเขียน ร่างคำตอบเองก่อนเปิดเฉลย ให้ครบ 3 ส่วน คือ หลักกฎหมาย วินิจฉัย และสรุป</li></ol></section>` : `<li>ทำก่อนเรียนและหลังเรียน 20 ข้อก่อน เพราะเป็นข้อจากแบบฝึกปฏิบัติของวิชา มีครบทุกหน่วย</li>
+  <li>ทำชุดตามผลลัพธ์และข้อเก็ง แล้วกลับมาทวนเฉพาะข้อที่ผิด</li></ol></section>`}
+  ${eAll.length ? `<div class="grid"><button class="primary" data-go="civil-essay">ฝึกข้อเขียนวินิจฉัย ${eAll.length} ข้อ<small>ทำได้แล้ว ${eOk} ข้อ</small></button></div>` : ''}
   <h2>เลือกหน่วย</h2>
-  ${U.map(u => { const t = stat(ids(u.no)); return `<button class="unit" data-go="u${u.no}"><b>${u.no}</b><span><strong>${esc(u.title)}</strong><small>${esc(u.gist)}</small></span><span>${t.done ? `ถูก ${t.ok}/${t.done}` : 'ยังไม่ทำ'}</span></button>`; }).join('')}
+  ${U.map(u => { const t = stat(ids(u.k)); return `<button class="unit" data-go="u${u.k}"><b>${u.no}</b><span><strong>${esc(u.title)}</strong><small>${esc(u.gist)}</small></span><span>${t.done ? `ถูก ${t.ok}/${t.done}` : 'ยังไม่ทำ'}</span></button>`; }).join('')}
   <h2>สอบรวมทุกหน่วย</h2>
   <p class="mute">สุ่มจากทุกหน่วยเท่าๆ กัน และดูเฉลยตอนจบ</p>
-  <div class="grid"><button data-mock="2">สอบจำลอง 30 ข้อ<small>หน่วยละ 2 ข้อ</small></button><button data-mock="4">สอบจำลอง 60 ข้อ<small>หน่วยละ 4 ข้อ</small></button>
+  <div class="grid"><button data-mock="2">สอบจำลอง ${2 * U.length} ข้อ<small>หน่วยละ 2 ข้อ</small></button><button data-mock="4">สอบจำลอง ${4 * U.length} ข้อ<small>หน่วยละ 4 ข้อ</small></button>
   <button data-wrong ${w ? '' : 'disabled'}>ทวนข้อที่ผิด<small>${w ? `ค้างอยู่ ${w} ข้อ` : 'ยังไม่มีข้อผิดค้างอยู่'}</small></button></div>
   <h2>ที่มาของข้อสอบ</h2>
-  <p>ข้อก่อนเรียนและหลังเรียนทั้ง 15 หน่วยคัดจากแบบฝึกปฏิบัติ 40101 คำตอบตรงตามเฉลยในแบบฝึก ส่วนเหตุผลสั้นๆ เขียนขึ้นใหม่ ชุดจากคลิป แต่งขึ้นใหม่จากเรื่องที่อาจารย์เน้นในคลิปสอนของ มสธ. ส่วนชุดตามผลลัพธ์และข้อเก็งแต่งขึ้นใหม่จากเนื้อหาและแนวตอบกิจกรรมในเอกสารการสอน เพื่ออุดประเด็นที่แบบฝึกยังไม่ถาม จึงไม่ใช่ข้อสอบจริง</p>`;
+  <p>${civil ? 'ข้อปรนัยและข้อเขียนทั้งหมดแต่งขึ้นใหม่จากเอกสารการสอน 41214 และประมวลกฎหมายแพ่งและพาณิชย์ จึงไม่ใช่ข้อสอบจริง ตัวบทในเฉลยเป็นใจความย่อ ก่อนสอบควรอ่านถ้อยคำเต็มในประมวลด้วย ข้อก่อนเรียนและหลังเรียนจากแบบฝึกปฏิบัติจะเพิ่มภายหลัง' : 'ข้อก่อนเรียนและหลังเรียนทั้ง 15 หน่วยคัดจากแบบฝึกปฏิบัติ 40101 คำตอบตรงตามเฉลยในแบบฝึก ส่วนเหตุผลสั้นๆ เขียนขึ้นใหม่ ชุดจากคลิป แต่งขึ้นใหม่จากเรื่องที่อาจารย์เน้นในคลิปสอนของ มสธ. ส่วนชุดตามผลลัพธ์และข้อเก็งแต่งขึ้นใหม่จากเนื้อหาและแนวตอบกิจกรรมในเอกสารการสอน เพื่ออุดประเด็นที่แบบฝึกยังไม่ถาม จึงไม่ใช่ข้อสอบจริง'}</p>`;
 }
 
 function unit(u, tab) {
   where.textContent = `หน่วยที่ ${u.no}`;
+  const essay = () => `<p class="mute">ร่างคำตอบเองก่อน แล้วค่อยเปิดเฉลย สิ่งที่พิมพ์เก็บไว้ในเครื่องนี้เท่านั้น</p>${Object.keys(ES).filter(id => ES[id].u === u.k).map(essayHtml).join('')}`;
   const sum = `<section class="box"><h2>สอบแล้วต้องทำได้</h2><ul>${u.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul></section>
   <h2>ตอบผลลัพธ์รายตอนให้ได้</h2><p class="mute">ลองตอบเองก่อน แล้วแตะเพื่อดูคำตอบย่อ</p>
   ${u.out.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${hl(b)}</p></details>`).join('')}
   ${u.sum.map(b => (b.p ? `<h2 class="part">${esc(b.p)}</h2>` : '') + (u.sum[0].p ? `<h3 class="sub">${hl(b.h)}</h3>` : `<h2>${hl(b.h)}</h2>`) + (b.t ? `<div class="scroll"><table><thead><tr>${b.t[0].map(c => `<th scope="col">${hl(c)}</th>`).join('')}</tr></thead><tbody>${b.t.slice(1).map(r => `<tr>${r.map(c => `<td>${hl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '') + (b.b ? `<ul>${b.b.map(x => `<li>${hl(x)}</li>`).join('')}</ul>` : '')).join('')}
   <h2>จุดหลอกที่ต้องระวัง</h2><ul>${u.traps.map(x => `<li>${hl(x)}</li>`).join('')}</ul>
-  <div class="grid"><button class="primary" data-go="u${u.no}-quiz">ไปทำแบบทดสอบ</button></div>`;
-  const row = (s, name, note) => { const t = stat(ids(u.no, s)); return `<button data-set="${s || 'all'}">${name}<small>${note}<br>${t.done ? `ถูก ${t.ok} จากที่ทำ ${t.done} ข้อ` : 'ยังไม่ทำ'}</small></button>`; };
-  const quiz = `<p class="mute">เฉลยทันทีทุกข้อ พร้อมเหตุผลสั้นๆ${u.pre.length ? '' : ' หน่วยนี้ยังไม่มีข้อก่อนเรียนและหลังเรียนจากแบบฝึกปฏิบัติ'}</p><div class="grid">${u.pre.length ? row('pre', 'ก่อนเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ') + row('post', 'หลังเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ') : ''}${row('goal', `ตามผลลัพธ์ ${u.goal.length} ข้อ`, 'แนวก่อนและหลังเรียน แต่งใหม่ให้ครบทุกผลลัพธ์')}${row('pred', `ข้อเก็ง ${u.pred.length} ข้อ`, 'แต่งใหม่จากเนื้อหาในเล่ม')}${u.clip ? row('clip', `จากคลิป ${u.clip.length} ข้อ`, 'แต่งใหม่จากเรื่องที่อาจารย์เน้นในคลิป มสธ.') : ''}${row('', `ทำรวด ${ids(u.no).length} ข้อ`, 'ครบทุกชุดของหน่วยนี้')}</div>`;
-  const nx = U.find(x => x.no === u.no + 1);
-  app.innerHTML = `<h1 tabindex="-1">${esc(u.title)}</h1><nav class="tabs" aria-label="ส่วนของหน่วย"><button data-go="u${u.no}" aria-pressed="${!tab}">สรุป</button><button data-go="u${u.no}-quiz" aria-pressed="${!!tab}">แบบทดสอบ</button></nav>${tab ? quiz : sum}${nx ? `<p><a href="#u${nx.no}">หน่วยถัดไป: ${esc(nx.title)}</a></p>` : ''}`;
-  app.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { const s = b.dataset.set; start(ids(u.no, s === 'all' ? '' : s), `หน่วยที่ ${u.no} ${s === 'all' ? 'ครบทุกชุด' : NAME[s]}`); });
+  <div class="grid"><button class="primary" data-go="u${u.k}-quiz">ไปทำแบบทดสอบ</button></div>`;
+  const row = (s, name, note) => { const t = stat(ids(u.k, s)); return `<button data-set="${s || 'all'}">${name}<small>${note}<br>${t.done ? `ถูก ${t.ok} จากที่ทำ ${t.done} ข้อ` : 'ยังไม่ทำ'}</small></button>`; };
+  const quiz = `<p class="mute">เฉลยทันทีทุกข้อ พร้อมเหตุผลสั้นๆ${u.pre.length ? '' : ' หน่วยนี้ยังไม่มีข้อก่อนเรียนและหลังเรียนจากแบบฝึกปฏิบัติ'}</p><div class="grid">${u.pre.length ? row('pre', 'ก่อนเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ') + row('post', 'หลังเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ') : ''}${row('goal', `ตามผลลัพธ์ ${u.goal.length} ข้อ`, 'แนวก่อนและหลังเรียน แต่งใหม่ให้ครบทุกผลลัพธ์')}${row('pred', `ข้อเก็ง ${u.pred.length} ข้อ`, 'แต่งใหม่จากเนื้อหาในเล่ม')}${u.clip ? row('clip', `จากคลิป ${u.clip.length} ข้อ`, 'แต่งใหม่จากเรื่องที่อาจารย์เน้นในคลิป มสธ.') : ''}${row('', `ทำรวด ${ids(u.k).length} ข้อ`, 'ครบทุกชุดของหน่วยนี้')}</div>`;
+  const nx = SUB[u.sub].units.find(x => x.no === u.no + 1);
+  app.innerHTML = `<h1 tabindex="-1">${esc(u.title)}</h1><nav class="tabs" aria-label="ส่วนของหน่วย"><button data-go="u${u.k}" aria-pressed="${!tab}">สรุป</button><button data-go="u${u.k}-quiz" aria-pressed="${tab === '-quiz'}">แบบทดสอบ</button>${u.essay ? `<button data-go="u${u.k}-essay" aria-pressed="${tab === '-essay'}">ข้อเขียน</button>` : ''}</nav>${tab === '-quiz' ? quiz : tab ? essay() : sum}${nx ? `<p><a href="#u${nx.k}">หน่วยถัดไป: ${esc(nx.title)}</a></p>` : ''}`;
+  app.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { const s = b.dataset.set; start(ids(u.k, s === 'all' ? '' : s), `หน่วยที่ ${u.no} ${s === 'all' ? 'ครบทุกชุด' : NAME[s]}`); });
+  wireEssay();
+}
+
+function essayHtml(id) {
+  const e = ES[id], v = S.es[id] || {};
+  return `<section class="es" data-es="${id}"><h3 class="sub">ข้อ ${e.n} ${esc(e.t)}</h3><p>${esc(e.q)}</p>
+  <textarea aria-label="ร่างคำตอบข้อ ${e.n} ${esc(e.t)}" placeholder="หลักกฎหมาย / วินิจฉัย / สรุป">${esc(v.txt || '')}</textarea>
+  <details><summary>ดูแนวคำตอบ</summary><h4>หลักกฎหมาย</h4><ul>${e.law.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h4>วินิจฉัย</h4><ul>${e.ap.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h4>สรุป</h4><p>${esc(e.end)}</p>${e.warn ? `<h4>ข้อควรระวัง</h4><p>${esc(e.warn)}</p>` : ''}</details>
+  <label><input type="checkbox" ${v.ok ? 'checked' : ''}>ตอบได้ครบทั้ง 3 ส่วนแล้ว</label></section>`;
+}
+function wireEssay() {
+  app.querySelectorAll('[data-es]').forEach(s => {
+    const id = s.dataset.es, put = o => { S.es[id] = Object.assign({}, S.es[id], o); save(); };
+    s.querySelector('textarea').oninput = e => put({ txt: e.target.value });
+    s.querySelector('input').onchange = e => put({ ok: e.target.checked });
+  });
+}
+function essays() {
+  where.textContent = 'ข้อเขียน';
+  app.innerHTML = `<h1 tabindex="-1">ฝึกข้อเขียนวินิจฉัย</h1><p class="mute">ร่างคำตอบเองก่อน แล้วค่อยเปิดเฉลย สิ่งที่พิมพ์เก็บไว้ในเครื่องนี้เท่านั้น</p>${SUB.c.units.map(u => `<h2 class="part">หน่วยที่ ${u.no} ${esc(u.title)}</h2>${Object.keys(ES).filter(id => ES[id].u === u.k).map(essayHtml).join('')}`).join('')}`;
+  wireEssay();
 }
 
 function opts(q, c, show) {
@@ -196,11 +247,11 @@ function quiz() {
 function result() {
   const z = S.quiz, bad = z.ids.filter(id => !right(Q[id], z.got[id])), ok = z.ids.length - bad.length, pc = Math.round(ok / z.ids.length * 100);
   where.textContent = 'ผลคะแนน';
-  const by = U.map(u => { const l = z.ids.filter(id => Q[id].u === u.no); return l.length ? [u, l.filter(id => right(Q[id], z.got[id])).length, l.length] : 0; }).filter(Boolean);
+  const by = ALL.map(u => { const l = z.ids.filter(id => Q[id].u === u.k); return l.length ? [u, l.filter(id => right(Q[id], z.got[id])).length, l.length] : 0; }).filter(Boolean);
   app.innerHTML = `<h1 tabindex="-1">${esc(z.title)}</h1><p class="score">${ok}/${z.ids.length}</p>
   <p>ถูก ${pc}%${bad.length ? ` ผิด ${bad.length} ข้อ ทวนข้อผิดด้านล่างได้เลย` : ' ไม่มีข้อผิด'}</p>
-  ${by.length > 1 ? `<table><thead><tr><th scope="col">หน่วย</th><th scope="col">ถูก</th></tr></thead><tbody>${by.map(([u, a, b]) => `<tr><td><a href="#u${u.no}">${u.no} ${esc(u.title)}</a></td><td>${a}/${b}</td></tr>`).join('')}</tbody></table>` : ''}
-  <div class="grid">${bad.length ? '<button class="primary" id="redo">ทำเฉพาะข้อที่ผิด</button>' : ''}<button id="again">ทำชุดนี้ใหม่</button><button data-go="${by.length === 1 ? `u${by[0][0].no}-quiz` : 'home'}">${by.length === 1 ? 'กลับไปหน่วยนี้' : 'กลับหน้าแรก'}</button></div>
+  ${by.length > 1 ? `<table><thead><tr><th scope="col">หน่วย</th><th scope="col">ถูก</th></tr></thead><tbody>${by.map(([u, a, b]) => `<tr><td><a href="#u${u.k}">${u.no} ${esc(u.title)}</a></td><td>${a}/${b}</td></tr>`).join('')}</tbody></table>` : ''}
+  <div class="grid">${bad.length ? '<button class="primary" id="redo">ทำเฉพาะข้อที่ผิด</button>' : ''}<button id="again">ทำชุดนี้ใหม่</button><button data-go="${by.length === 1 ? `u${by[0][0].k}-quiz` : sub().home}">${by.length === 1 ? 'กลับไปหน่วยนี้' : 'กลับหน้าแรก'}</button></div>
   ${bad.length ? `<h2>ข้อที่ผิด</h2>${bad.map(id => { const q = Q[id]; return `<div class="rev"><p class="mute">${src(q)}</p><h3 class="q">${esc(q.t)}</h3>${opts(q, z.got[id], true)}${why(q)}</div>`; }).join('')}` : ''}`;
   document.getElementById('again').onclick = () => start(z.ids, z.title, z.exam);
   const r = document.getElementById('redo'); if (r) r.onclick = () => start(bad, 'ทวนข้อที่ผิด');
@@ -208,13 +259,16 @@ function result() {
 
 function top0() { scrollTo(0, 0); const h = app.querySelector('h1'); if (h) h.focus({ preventScroll: true }); }
 function render() {
-  const h = location.hash.slice(1), m = /^u(\d+)(-quiz)?$/.exec(h), u = m && U.find(x => x.no === +m[1]);
-  if (u) unit(u, m[2]); else if (h === 'quiz') quiz(); else home();
+  const h = location.hash.slice(1), m = /^u(c?\d+)(-quiz|-essay)?$/.exec(h), u = m && uOf(m[1]);
+  if (u) { use(u.sub); unit(u, m[2] === '-essay' && !u.essay ? '' : m[2]); }
+  else if (h === 'quiz') { use(S.quiz ? Q[S.quiz.ids[0]].sub : S.sub); quiz(); }
+  else if (h === 'civil-essay') { use('c'); essays(); }
+  else { use(h === 'civil' ? 'c' : h === 'home' ? 'a' : S.sub); home(); }
 }
 app.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.go) go(b.dataset.go);
-  else if (b.dataset.mock) { const n = +b.dataset.mock; start(mix(U.flatMap(u => mix(ids(u.no)).slice(0, n))), `สอบจำลอง ${n * U.length} ข้อ`, true); }
+  else if (b.dataset.mock) { const n = +b.dataset.mock; start(mix(sub().units.flatMap(u => mix(ids(u.k)).slice(0, n))), `${sub().code} สอบจำลอง ${n * sub().units.length} ข้อ`, true); }
   else if ('wrong' in b.dataset) start(mix(wrong()), 'ทวนข้อที่ผิด');
 });
 addEventListener('hashchange', () => { render(); top0(); });
