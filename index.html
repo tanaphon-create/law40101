@@ -97,6 +97,21 @@ textarea{width:100%;min-height:9rem;font:400 1rem/1.7 var(--body);color:inherit;
 .es h4{font:600 1rem/1.5 var(--head);color:var(--main);margin:.8rem 0 .2rem}
 .es label{display:flex;gap:10px;align-items:center;min-height:48px}
 .es input{width:20px;height:20px;accent-color:var(--main)}
+.jobs{display:grid;gap:8px;margin:8px 0}
+.jobs button{width:100%;background:var(--bg)}
+.jobs small{display:block;font:400 .9rem/1.55 var(--body);color:var(--mute)}
+.day label{display:flex;gap:10px;align-items:center;min-height:48px}
+.day input{width:22px;height:22px;accent-color:var(--main)}
+details.day{padding-bottom:2px}
+.day summary{display:grid;grid-template-columns:5.6em 1fr;gap:10px}
+.day summary>span:first-child{color:var(--mute)}
+details.day p{padding-left:0}
+.tag{display:inline-block;font:600 .82rem/1.5 var(--head);padding:1px 9px;margin-right:6px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
+.tag[hidden]{display:none}
+.tag.rest,.tag.done{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+.tag.exam{border-color:var(--main);background:var(--main);color:var(--on)}
+.tag.mock{border-color:var(--main);color:var(--main)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1rem;border:1px solid var(--main);border-radius:10px;background:var(--bg);font:600 1rem/1.5 var(--head);text-decoration:none}
 @media (max-width:600px){
 .stack,.stack tbody,.stack tr,.stack td{display:block}
 .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -163,6 +178,7 @@ textarea{width:100%;min-height:9rem;font:400 1rem/1.7 var(--body);color:inherit;
 <script src="data/t15.js"></script>
 <script src="data/key.js"></script>
 <script src="data/more.js"></script>
+<script src="data/plan.js"></script>
 <script>
 {
 const SUB = {
@@ -284,40 +300,52 @@ function exam3() {
 // ตารางสอบรายวิชา ภาค 1/2569 (สำนักทะเบียนฯ มสธ.): 6–7 ก.พ. 2570; แผนวันที่ 1 = 31 ธ.ค. 2569
 const EXAM = [['41214', 'เสาร์ 6 ก.พ. 2570', '09.00–12.00 น.'], ['40101', 'อาทิตย์ 7 ก.พ. 2570', '09.00–12.00 น.'], ['ไทยศึกษา', 'อาทิตย์ 7 ก.พ. 2570', '13.30–16.30 น.']];
 const examBox = () => `<section class="box"><h2>วันสอบ</h2><ul>${EXAM.map(([a, b, c]) => `<li><b>${a}</b> ${b} เวลา ${c}</li>`).join('')}</ul><p class="mute">จากตารางสอบรายวิชาของ มสธ. สำหรับแผน ก1 (41214 และไทยศึกษา รวมแผน ก2) ดูเมื่อ 30 ธ.ค. 2569 ส่วนคู่มือลงทะเบียนระบุ 30–31 ม.ค. ให้เช็กวันและสนามสอบของตัวเองใน<a href="https://www.stou.ac.th/examination/home.aspx" target="_blank" rel="noopener">ระบบตรวจสอบสนามสอบ</a>อีกครั้ง</p></section>`;
-const DAY0 = new Date(2026, 11, 31), PLAN = (() => {
-  const go = (h, t) => `<a href="#${h}">${t}</a>`, es = go('civil-essay', 'เขียนตอบ 1 ข้อ');
-  const p = [1, 3, 4, 6, 7, 9, 10, 12, 13, 2, 5, 8, 11, 14, 15].map((n, i) => [go('uc' + n, `41214 หน่วยที่ ${n}`), go('u' + (i + 1), `40101 หน่วยที่ ${i + 1}`), go(`uc${n}-essay`, 'เขียนตอบ 1 ข้อ')]);
-  for (let n = 1; n <= 15; n += 2) p.push([go('ut' + n, `ไทยศึกษา หน่วยที่ ${n}`), ...(n < 15 ? [go('ut' + (n + 1), `ไทยศึกษา หน่วยที่ ${n + 1}`)] : []), es]);
-  return p.concat([
-    [go('guess-civil', '41214 สอบจำลองปรนัย 60 ข้อ'), go('civil-write', 'ลองข้อเขียน 3 ข้อ ใน 90 นาที')],
-    [go('guess', '40101 สอบจำลอง 120 ข้อ')],
-    [go('guess-thai', 'ไทยศึกษา สอบจำลอง 120 ข้อ')],
-    [go('civil', '41214 ทวนข้อที่ผิด'), go('civil-write', 'ลองข้อเขียนอีก 3 ข้อ')],
-    [go('home', '40101 ทวนข้อที่ผิด'), go('thai', 'ไทยศึกษา ทวนข้อที่ผิด')],
-    ['อ่านซ้ำเฉพาะหน่วยที่ผิดเยอะ และทวนมาตราสำคัญของ 41214'],
-    ['เก็บตกวันที่ค้าง ถ้าไม่มีให้พัก'],
-    [go('civil-write', '41214 ลองข้อเขียน 3 ข้อ ใน 90 นาที'), 'อ่านตัวบทเต็มของมาตราที่ตอบผิด'],
-    [go('guess', '40101 สอบจำลอง 120 ข้อ รอบที่ 2')],
-    [go('guess-thai', 'ไทยศึกษา สอบจำลอง 120 ข้อ รอบที่ 2')],
-    [go('home', '40101 ทวนข้อที่ผิด'), go('thai', 'ไทยศึกษา ทวนข้อที่ผิด')],
-    [go('guess-civil', '41214 สอบจำลองปรนัย 60 ข้อ'), go('civil-write', 'ลองข้อเขียน 3 ข้อ')],
-    ['อ่านกล่อง “สำคัญ ต้องจำ” ของ 40101 และไทยศึกษา'],
-    ['อ่านกล่อง “สำคัญ ต้องจำ” ของ 41214', 'เตรียมบัตรและอุปกรณ์สอบ แล้วเข้านอนเร็ว'],
-    ['<b>สอบ 41214 เวลา 09.00–12.00 น.</b>', 'กลับมาอ่านกล่อง “สำคัญ ต้องจำ” ของ 40101 และไทยศึกษา'],
-    ['<b>สอบ 40101 เวลา 09.00–12.00 น.</b>', '<b>สอบไทยศึกษา เวลา 13.30–16.30 น.</b>']]);
-})();
+const DAY0 = new Date(2026, 11, 31), PLAN = window.PLAN;
 const today = () => { const d = new Date(); return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - DAY0) / 864e5); };
 const dayName = i => new Date(2026, 11, 31 + i).toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' });
-const planRow = i => `<section class="box"><p><b>${dayName(i)}</b>${i === today() ? ' · วันนี้' : ''}</p><ul class="go">${PLAN[i].map(x => `<li>${x}</li>`).join('')}</ul><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-day="${i}" ${(S.plan || {})[i] ? 'checked' : ''} style="width:22px;height:22px">ทำแล้ว</label></section>`;
-const wirePlan = () => app.querySelectorAll('[data-day]').forEach(c => c.onchange = () => { S.plan = Object.assign({}, S.plan, { [c.dataset.day]: c.checked }); save(); });
+const did = i => !!(S.pd || {})[i];
+const KIND = { study: 'เรียน', mock: 'สอบจำลอง', rev: 'ทวน', rest: 'หยุด', exam: 'สอบจริง' };
+// 10 ข้อที่น่าออก: ข้อที่แบบฝึกถามซ้ำก่อนและหลังเรียน แล้วต่อด้วยข้อจากคลิป และข้อเก็ง
+function hot(k) {
+  if (k[0] === 't') return [...ids(k, 'pred'), ...ids(k, 'clip')].slice(0, 10);
+  const g = s => { const o = new Set(); s = s.replace(/[\s“”"().,]/g, ''); for (let i = 0; i < s.length - 1; i++) o.add(s.slice(i, i + 2)); return o; };
+  const of = q => g(q.t + q.c[q.a]), pre = ids(k, 'pre').map(id => of(Q[id]));
+  const rep = ids(k, 'post').filter(id => { const b = of(Q[id]); return pre.some(a => 2 * [...a].filter(x => b.has(x)).length / (a.size + b.size) > .7); }).slice(0, 6);
+  const l = [...rep, ...ids(k, 'clip').slice(0, 4)];
+  return [...l, ...ids(k, 'pred').slice(0, 10 - l.length)];
+}
+const job = ([t, m, a, n]) => {
+  const [k, v] = [a.split(':')[0], a.slice(a.indexOf(':') + 1)], e = k === 'es' && ES[v];
+  const s = [e ? 'เรื่อง ' + e.t : k === 'hot' ? '10 ข้อ เฉลยทันที' : '', n || '', m ? `ราว ${m} นาที` : ''].filter(Boolean).join(' · ');
+  const x = `${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}`;
+  return !a ? `<p>${x}</p>` : k === 'url' ? `<p><a href="${v}" target="_blank" rel="noopener">${esc(t)}</a></p>` : `<button data-job="${a}">${x}</button>`;
+};
+const dayBody = i => { const p = PLAN[i], m = p.do.reduce((s, d) => s + d[1], 0); return `${p.n ? `<p>${p.n}</p>` : ''}${m && p.k !== 'exam' ? `<p class="mute">รวมราว ${m >= 60 ? Math.floor(m / 60) + ' ชั่วโมง ' : ''}${m % 60 ? m % 60 + ' นาที' : ''}</p>` : ''}<div class="jobs">${p.do.map(job).join('')}</div>${p.k === 'rest' ? '' : `<label><input type="checkbox" data-day="${i}" ${did(i) ? 'checked' : ''}>ทำแล้ว</label>`}`; };
+const dayCard = i => `<section class="box day"><h2>${dayName(i)} <span class="tag ${PLAN[i].k}">${KIND[PLAN[i].k]}</span></h2><p><b>${PLAN[i].t}</b></p>${dayBody(i)}</section>`;
+const dayRow = i => `<details class="day" id="d${i}" ${i === today() ? 'open' : ''}><summary><span>${dayName(i)}${i === today() ? '<br>วันนี้' : ''}</span><span>${PLAN[i].t}<br><span class="tag ${PLAN[i].k}">${KIND[PLAN[i].k]}</span><span class="tag done" ${did(i) ? '' : 'hidden'}>ทำแล้ว</span></span></summary>${dayBody(i)}</details>`;
+const lateDays = () => today() > 35 ? [] : PLAN.map((x, i) => i).filter(i => i < today() && !['rest', 'exam'].includes(PLAN[i].k) && !did(i));
+const wirePlan = () => app.querySelectorAll('[data-day]').forEach(c => c.onchange = () => { S.pd = Object.assign({}, S.pd, { [c.dataset.day]: c.checked }); save(); const d = c.closest('details'); if (d) d.querySelector('.done').hidden = !c.checked; });
+const remind = () => `<section class="box"><h2>ตั้งแจ้งเตือนในมือถือ</h2><p>เลือกเวลาที่จะเริ่มอ่าน แล้วกดเพิ่มลงปฏิทิน จะเตือนทุกวันว่าต้องทำอะไร พร้อมเตือนวันสอบล่วงหน้า 1 วัน</p><div class="grid"><a class="btn" href="plan-18.ics">เตือน 18.00 น.</a><a class="btn" href="plan-1930.ics">เตือน 19.30 น.</a><a class="btn" href="plan-21.ics">เตือน 21.00 น.</a></div><p class="mute">เลือกแค่เวลาเดียว ถ้าใช้ iPhone ให้เปิดหน้านี้ใน Safari ส่วน Google Calendar ต้องนำเข้าไฟล์จากคอม ที่การตั้งค่า &gt; นำเข้าและส่งออก</p></section>`;
 function planPage() {
-  const n = today(), late = PLAN.map((x, i) => i).filter(i => i < n && !(S.plan || {})[i]);
-  where.textContent = 'แผนอ่าน';
-  app.innerHTML = `<h1 tabindex="-1">แผนอ่านจนถึงวันสอบ</h1><p>31 ธ.ค. 2569 – 7 ก.พ. 2570 ครบทั้ง 3 วิชา</p>${examBox()}
-  <section class="box"><h2>แต่ละหน่วยทำแบบนี้</h2><ol><li>อ่านกล่อง “สำคัญ ต้องจำ” และสรุป</li><li>ทำแบบทดสอบของหน่วย</li><li>ทวนเฉพาะข้อที่ผิด</li></ol><p>ถ้าวันไหนไม่ทัน ให้ทำ 41214 ก่อน เพราะมีข้อเขียน</p></section>
-  ${late.length ? `<p><b>ค้างอยู่ ${late.length} วัน</b> ไล่ทำจากวันที่ค้างก่อน หรือใช้ช่วง 28–29 ม.ค. เก็บตก</p>` : ''}
-  ${[['31 ธ.ค.–14 ม.ค. 41214 คู่กับ 40101', 0, 15], ['15–22 ม.ค. ไทยศึกษา และฝึกเขียน', 15, 23], ['23–29 ม.ค. สอบจำลองรอบแรกและทวน', 23, 30], ['30 ม.ค.–7 ก.พ. ทวนรอบสุดท้ายและสอบ', 30, 39]].map(([h, a, b]) => `<h2 class="part">${h}</h2>${PLAN.slice(a, b).map((x, i) => planRow(a + i)).join('')}`).join('')}`;
+  const n = today(), late = lateDays();
+  where.textContent = 'ตารางรายวัน';
+  app.innerHTML = `<h1 tabindex="-1">ตารางรายวันจนถึงวันสอบ</h1><p>31 ธ.ค. 2569 – 7 ก.พ. 2570 มีวันหยุด ${PLAN.filter(p => p.k === 'rest').length} วัน แตะวันเพื่อดูว่าต้องทำอะไร</p>
+  ${late.length ? `<p><b>ค้างอยู่ ${late.length} วัน</b> วันที่ค้างนานสุดคือ <a href="#plan-${late[0]}">${dayName(late[0])}</a> ใช้วันหยุดเก็บได้ ถ้าไม่ทันให้ทำ 41214 ก่อน เพราะมีข้อเขียน</p>` : ''}
+  ${remind()}
+  ${[['ปีใหม่ และ 41214 คู่กับ 40101', 0, 10], ['41214 คู่กับ 40101 จนครบ', 10, 17], ['ไทยศึกษา และฝึกข้อเขียน', 17, 24], ['ไทยศึกษาที่เหลือ และสอบจำลองรอบแรก', 24, 31], ['ทวนรอบสุดท้าย และสอบจริง', 31, 39]].map(([h, a, b]) => `<h2 class="part">${dayName(a).split(' ').slice(1).join(' ')} – ${dayName(b - 1).split(' ').slice(1).join(' ')}<br>${h}</h2>${PLAN.slice(a, b).map((x, i) => dayRow(a + i)).join('')}`).join('')}
+  <h2>ข้อที่น่าออกเลือกจากอะไร</h2><ul><li>40101 และ 41214 เริ่มจากข้อที่แบบฝึกของ มสธ. ถามซ้ำทั้งก่อนเรียนและหลังเรียน ต่อด้วยเรื่องที่อาจารย์เน้นในคลิป และข้อเก็ง</li><li>ไทยศึกษา มาจากเรื่องที่อาจารย์เน้นในคลิปติว</li><li>ข้อเขียน เลือกจากหน่วยเน้นของ มสธ. และหัวข้อในแนวข้อสอบ 33 ข้อของไฟล์การบ้าน</li></ul><p class="mute">ไม่ใช่ข้อสอบจริง และไม่ได้รับประกันว่าจะออก</p>
+  ${examBox()}`;
   wirePlan();
+}
+function oneEssay(id) {
+  const e = ES[id];
+  where.textContent = 'ข้อเขียน';
+  app.innerHTML = `<h1 tabindex="-1">ข้อเขียน 41214 หน่วยที่ ${e.no}</h1><p>ให้เวลา 30 นาที เขียนหลักกฎหมาย วินิจฉัย และสรุปให้ครบ แล้วค่อยเปิดแนวคำตอบ</p>${essayHtml(id)}<div class="grid"><button data-go="civil-write">ดูวิธีเขียนตอบ</button><button data-go="u${e.u}-essay">ข้อเขียนอื่นของหน่วยนี้</button><button data-go="plan">กลับไปตารางรายวัน</button></div>`;
+  wireEssay();
+}
+function keys(s) {
+  use(s); where.textContent = 'สำคัญ ต้องจำ';
+  app.innerHTML = `<h1 tabindex="-1">สำคัญ ต้องจำ ${sub().code} ทุกหน่วย</h1>${sub().units.map(u => `<h2 class="part"><a href="#u${u.k}">หน่วยที่ ${u.no} ${esc(u.title)}</a></h2>${keyBox(u)}`).join('')}`;
 }
 function home() {
   const U = sub().units, civil = S.sub === 'c', thai = S.sub === 't', eAll = Object.keys(ES).filter(id => ES[id].sub === S.sub), eOk = eAll.filter(id => (S.es[id] || {}).ok).length;
@@ -326,8 +354,8 @@ function home() {
   app.innerHTML = `<nav class="tabs" style="margin:0 0 18px" aria-label="เลือกวิชา">${Object.keys(SUB).map(s => `<button data-go="${SUB[s].home}" aria-pressed="${s === S.sub}">${SUB[s].code}<br><small>${SUB[s].short}</small></button>`).join('')}</nav>
   <h1 tabindex="-1">${sub().name}</h1>
   <p class="mute">${days > 0 ? `เหลืออีก ${days} วัน ถึงวันสอบวันแรก` : 'ขอให้สอบผ่านฉลุย'}</p>
+  ${today() < 0 ? `<h2>เริ่มพรุ่งนี้</h2>${dayCard(0)}` : PLAN[today()] ? `<h2>วันนี้ต้องทำ</h2>${lateDays().length ? `<p><b>ค้างอยู่ ${lateDays().length} วัน</b> ดูวันที่ค้างได้ในตารางรายวัน</p>` : ''}${dayCard(today())}${PLAN[today() + 1] ? `<p class="mute">พรุ่งนี้: ${PLAN[today() + 1].t}</p>` : ''}` : ''}${today() < 39 ? '<div class="grid"><button data-go="plan">ตารางรายวันและแจ้งเตือน<small>31 ธ.ค. – 7 ก.พ. ครบทั้ง 3 วิชา</small></button></div>' : ''}
   ${today() < 39 ? examBox() : ''}
-  ${PLAN[today()] ? `<h2>แผนวันนี้</h2>${planRow(today())}` : ''}${today() < 39 ? '<div class="grid"><button data-go="plan">ดูแผนอ่านทั้งหมด<small>31 ธ.ค. – 7 ก.พ. ครบทั้ง 3 วิชา</small></button></div>' : ''}
   ${z && !z.end && Q[z.ids[0]].sub === S.sub ? `<div class="grid"><button class="primary" data-go="quiz">ทำต่อ: ${esc(z.title)}<small>ถึงข้อ ${z.i + 1} จาก ${z.ids.length}</small></button></div>` : ''}
   <section class="box"><h2>เวลาน้อย อ่านตามนี้</h2><ol>
   <li>อ่านกล่อง “สำคัญ ต้องจำ” แถบไฮไลต์ และจุดหลอกของหน่วย ราว 10 นาที</li>
@@ -432,18 +460,31 @@ function render() {
   const h = location.hash.slice(1), m = /^u([ct]?\d+)(-quiz|-essay)?$/.exec(h), u = m && uOf(m[1]);
   if (u) { use(u.sub); unit(u, m[2] === '-essay' && !u.essay ? '' : m[2]); }
   else if (h === 'quiz') { use(S.quiz ? Q[S.quiz.ids[0]].sub : S.sub); quiz(); }
-  else if (h === 'plan') planPage();
+  else if (/^plan(-\d+)?$/.test(h)) { planPage(); const d = document.getElementById('d' + h.slice(5)); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'center' })); } }
+  else if (ES[h]) { use(ES[h].sub); oneEssay(h); }
+  else if (/^key-[act]$/.test(h)) keys(h[4]);
   else if (h === 'civil-essay') { use('c'); essays(); }
   else if (h === 'civil-write') { use('c'); write(); }
   else if (h === 'civil-exam') { use('c'); exam3(); }
   else if (Object.values(GO).includes(h)) { use(Object.keys(GO).find(s => GO[s] === h)); guess(); }
   else { use(h === 'civil' ? 'c' : h === 'thai' ? 't' : h === 'home' ? 'a' : S.sub); home(); }
 }
+function mock(n) { const l = sub().units.flatMap(u => mix(ids(u.k)).slice(0, n)); start(n === 8 ? l : mix(l), `${sub().code} สอบจำลอง ${n * sub().units.length} ข้อ`, true); }
+function exam3new() { S.ex = [[1, 3, 4], [6, 7], [9, 10, 12, 13]].map(g => mix(Object.keys(ES).filter(id => ES[id].sub === 'c' && g.includes(ES[id].no)))[0]); save(); go('civil-exam'); }
 app.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.go) go(b.dataset.go);
-  else if (b.dataset.mock) { const n = +b.dataset.mock; const l = sub().units.flatMap(u => mix(ids(u.k)).slice(0, n)); start(n === 8 ? l : mix(l), `${sub().code} สอบจำลอง ${n * sub().units.length} ข้อ`, true); }
-  else if ('exam' in b.dataset) { S.ex = [[1, 3, 4], [6, 7], [9, 10, 12, 13]].map(g => mix(Object.keys(ES).filter(id => ES[id].sub === 'c' && g.includes(ES[id].no)))[0]); save(); go('civil-exam'); }
+  if (b.dataset.job) {
+    const [k, v] = b.dataset.job.split(':');
+    if (k === 'go' || k === 'es') go(v);
+    else if (k === 'key') go('key-' + v);
+    else if (k === 'hot') { const u = uOf(v); start(hot(v), `${SUB[u.sub].code} หน่วยที่ ${u.no} ข้อที่น่าออก`); }
+    else if (k === 'mock') { use(v[0]); mock(+v[1]); }
+    else if (k === 'exam3') { use('c'); exam3new(); }
+    else if (k === 'wrong') { use(v); const w = wrong(); if (w.length) start(mix(w), `${sub().code} ทวนข้อที่ผิด`); else go(sub().home); }
+  }
+  else if (b.dataset.go) go(b.dataset.go);
+  else if (b.dataset.mock) mock(+b.dataset.mock);
+  else if ('exam' in b.dataset) exam3new();
   else if ('wrong' in b.dataset) start(mix(wrong()), 'ทวนข้อที่ผิด');
 });
 addEventListener('hashchange', () => { render(); top0(); });

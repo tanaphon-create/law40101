@@ -1,0 +1,902 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//law40101//plan//TH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:แผนติวสอบ มสธ.
+X-WR-TIMEZONE:Asia/Bangkok
+BEGIN:VEVENT
+UID:d0@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20261231T110000Z
+DTEND:20261231T131000Z
+SUMMARY:ติวสอบ: 41214 หน่วย 1 + 40101 หน่ว
+ ย 1
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 1 (35 นาท
+ ี)\n2. ข้อที่น่าออก 41214 หน่วยที
+ ่ 1 (15 นาที)\n3. อ่าน 40101 หน่วยที่ 1
+  (35 นาที)\n4. ข้อที่น่าออก 40101 หน
+ ่วยที่ 1 (15 นาที)\n5. ข้อเขียน 41214
+  เรื่อง ผู้เยาว์ทำหลายนิต
+ ิกรรม (30 นาที)\n\nเปิดแผน https://tanaph
+ on-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 1 + 40101 หน่
+ วย 1
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d1@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270101T020000Z
+DTEND:20270101T023000Z
+SUMMARY:วันหยุดปีใหม่
+DESCRIPTION:พักให้เต็มที่ พรุ่งนี
+ ้ค่อยเริ่มใหม่\n\nเปิดแผน https
+ ://tanaphon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:วันหยุดปีใหม่
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d2@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270102T110000Z
+DTEND:20270102T131000Z
+SUMMARY:ติวสอบ: 41214 หน่วย 3 + 40101 หน่ว
+ ย 2
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 3 (35 นาท
+ ี)\n2. ข้อที่น่าออก 41214 หน่วยที
+ ่ 3 (15 นาที)\n3. อ่าน 40101 หน่วยที่ 2
+  (35 นาที)\n4. ข้อที่น่าออก 40101 หน
+ ่วยที่ 2 (15 นาที)\n5. ข้อเขียน 41214
+  เรื่อง นิติกรรมอำพราง (30 นา
+ ที)\n\nเปิดแผน https://tanaphon-create.github.io/law401
+ 01/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 3 + 40101 หน่
+ วย 2
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d3@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270103T110000Z
+DTEND:20270103T131000Z
+SUMMARY:ติวสอบ: 41214 หน่วย 4 + 40101 หน่ว
+ ย 3
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 4 (35 นาท
+ ี)\n2. ข้อที่น่าออก 41214 หน่วยที
+ ่ 4 (15 นาที)\n3. อ่าน 40101 หน่วยที่ 3
+  (35 นาที)\n4. ข้อที่น่าออก 40101 หน
+ ่วยที่ 3 (15 นาที)\n5. ข้อเขียน 41214
+  เรื่อง ผู้เยาว์ให้สัตยาบ
+ ัน และบิดาบอกล้าง (30 นาที)\n\n
+ เปิดแผน https://tanaphon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 4 + 40101 หน่
+ วย 3
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d4@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270104T110000Z
+DTEND:20270104T131000Z
+SUMMARY:ติวสอบ: 41214 หน่วย 6 + 40101 หน่ว
+ ย 4
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 6 (35 นาท
+ ี)\n2. ข้อที่น่าออก 41214 หน่วยที
+ ่ 6 (15 นาที)\n3. อ่าน 40101 หน่วยที่ 4
+  (35 นาที)\n4. ข้อที่น่าออก 40101 หน
+ ่วยที่ 4 (15 นาที)\n5. ข้อเขียน 41214
+  เรื่อง คำเสนอ คำสนอง และผู
+ ้เสนอตาย (30 นาที)\n\nเปิดแผน https
+ ://tanaphon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 6 + 40101 หน่
+ วย 4
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d5@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270105T110000Z
+DTEND:20270105T131000Z
+SUMMARY:ติวสอบ: 41214 หน่วย 7 + 40101 หน่ว
+ ย 5
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 7 (35 นาท
+ ี)\n2. ข้อที่น่าออก 41214 หน่วยที
+ ่ 7 (15 นาที)\n3. อ่าน 40101 หน่วยที่ 5
+  (35 นาที)\n4. ข้อที่น่าออก 40101 หน
+ ่วยที่ 5 (15 นาที)\n5. ข้อเขียน 41214
+  เรื่อง ภัยพิบัติในสัญญาซ
+ ื้อขาย (30 นาที)\n\nเปิดแผน https://tan
+ aphon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 7 + 40101 หน่
+ วย 5
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d6@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270106T110000Z
+DTEND:20270106T131000Z
+SUMMARY:ติวสอบ: 41214 หน่วย 9 + 40101 หน่ว
+ ย 6
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 9 (35 นาท
+ ี)\n2. ข้อที่น่าออก 41214 หน่วยที
+ ่ 9 (15 นาที)\n3. อ่าน 40101 หน่วยที่ 6
+  (35 นาที)\n4. ข้อที่น่าออก 40101 หน
+ ่วยที่ 6 (15 นาที)\n5. ข้อเขียน 41214
+  เรื่อง ผิดนัดและพ้นวิสัย
+ ระหว่างผิดนัด (30 นาที)\n\nเปิด
+ แผน https://tanaphon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 9 + 40101 หน่
+ วย 6
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d7@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270107T110000Z
+DTEND:20270107T131500Z
+SUMMARY:ติวสอบ: 41214 หน่วย 10 + 40101 หน่ว
+ ย 7
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 10 (35 นา
+ ที)\n2. ข้อที่น่าออก 41214 หน่วยท
+ ี่ 10 (15 นาที)\n3. อ่าน 40101 หน่วยที
+ ่ 7 (35 นาที)\n4. ข้อที่น่าออก 40101 
+ หน่วยที่ 7 (15 นาที)\n5. ข้อเขียน
+  41214 เรื่อง เพิกถอนการฉ้อฉล
+ และบุคคลภายนอก (30 นาที)\n6. เช
+ ็กวันและสนามสอบในระบบ มสธ
+ . (5 นาที)\n\nเปิดแผน https://tanaphon-create.githu
+ b.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 10 + 40101 หน่
+ วย 7
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d8@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270108T110000Z
+DTEND:20270108T131000Z
+SUMMARY:ติวสอบ: 41214 หน่วย 12 + 40101 หน่ว
+ ย 8
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 12 (35 นา
+ ที)\n2. ข้อที่น่าออก 41214 หน่วยท
+ ี่ 12 (15 นาที)\n3. อ่าน 40101 หน่วยที
+ ่ 8 (35 นาที)\n4. ข้อที่น่าออก 40101 
+ หน่วยที่ 8 (15 นาที)\n5. ข้อเขียน
+  41214 เรื่อง ลูกหนี้ร่วมคนหน
+ ึ่งไม่มีทรัพย์ (30 นาที)\n\nเปิ
+ ดแผน https://tanaphon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 12 + 40101 หน่
+ วย 8
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d9@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270109T110000Z
+DTEND:20270109T131000Z
+SUMMARY:ติวสอบ: 41214 หน่วย 13 + 40101 หน่ว
+ ย 9
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 13 (35 นา
+ ที)\n2. ข้อที่น่าออก 41214 หน่วยท
+ ี่ 13 (15 นาที)\n3. อ่าน 40101 หน่วยที
+ ่ 9 (35 นาที)\n4. ข้อที่น่าออก 40101 
+ หน่วยที่ 9 (15 นาที)\n5. ข้อเขียน
+  41214 เรื่อง โอนหนี้ซ้ำสองรา
+ ย (30 นาที)\n\nเปิดแผน https://tanaphon-create.gi
+ thub.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 13 + 40101 หน่
+ วย 9
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d10@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270110T020000Z
+DTEND:20270110T023000Z
+SUMMARY:วันหยุด
+DESCRIPTION:พักได้เต็มวัน ถ้ามีวั
+ นที่ค้างอยู่ เลือกเก็บแค่
+  1 วันก็พอ\n\nเปิดแผน https://tanaphon-create
+ .github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:วันหยุด
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d11@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270111T110000Z
+DTEND:20270111T131000Z
+SUMMARY:ติวสอบ: 41214 หน่วย 2 + 40101 หน่ว
+ ย 10
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 2 (35 นาท
+ ี)\n2. ข้อที่น่าออก 41214 หน่วยที
+ ่ 2 (15 นาที)\n3. อ่าน 40101 หน่วยที่ 1
+ 0 (35 นาที)\n4. ข้อที่น่าออก 40101 หน
+ ่วยที่ 10 (15 นาที)\n5. ข้อเขียน 4121
+ 4 เรื่อง ประโยชน์ได้เสียขั
+ ดกัน (30 นาที)\n\nเปิดแผน https://tanaphon-
+ create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 2 + 40101 หน่
+ วย 10
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d12@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270112T110000Z
+DTEND:20270112T131000Z
+SUMMARY:ติวสอบ: 41214 หน่วย 5 + 40101 หน่ว
+ ย 11
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 5 (35 นาท
+ ี)\n2. ข้อที่น่าออก 41214 หน่วยที
+ ่ 5 (15 นาที)\n3. อ่าน 40101 หน่วยที่ 1
+ 1 (35 นาที)\n4. ข้อที่น่าออก 40101 หน
+ ่วยที่ 11 (15 นาที)\n5. ข้อเขียน 4121
+ 4 เรื่อง อายุความสะดุดหยุด
+ ลง (30 นาที)\n\nเปิดแผน https://tanaphon-create
+ .github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 5 + 40101 หน่
+ วย 11
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d13@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270113T110000Z
+DTEND:20270113T131000Z
+SUMMARY:ติวสอบ: 41214 หน่วย 8 + 40101 หน่ว
+ ย 12
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 8 (35 นาท
+ ี)\n2. ข้อที่น่าออก 41214 หน่วยที
+ ่ 8 (15 นาที)\n3. อ่าน 40101 หน่วยที่ 1
+ 2 (35 นาที)\n4. ข้อที่น่าออก 40101 หน
+ ่วยที่ 12 (15 นาที)\n5. ข้อเขียน 4121
+ 4 เรื่อง ทรัพย์ประเภทและทร
+ ัพย์เฉพาะสิ่ง (30 นาที)\n\nเปิด
+ แผน https://tanaphon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 8 + 40101 หน่
+ วย 12
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d14@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270114T110000Z
+DTEND:20270114T131000Z
+SUMMARY:ติวสอบ: 41214 หน่วย 11 + 40101 หน่ว
+ ย 13
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 11 (35 นา
+ ที)\n2. ข้อที่น่าออก 41214 หน่วยท
+ ี่ 11 (15 นาที)\n3. อ่าน 40101 หน่วยที
+ ่ 13 (35 นาที)\n4. ข้อที่น่าออก 40101 
+ หน่วยที่ 13 (15 นาที)\n5. ข้อเขีย
+ น 41214 เรื่อง ซ่อมรถแล้วขายต
+ ่อ (30 นาที)\n\nเปิดแผน https://tanaphon-create
+ .github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 11 + 40101 หน่
+ วย 13
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d15@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270115T110000Z
+DTEND:20270115T131000Z
+SUMMARY:ติวสอบ: 41214 หน่วย 14 + 40101 หน่ว
+ ย 14
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 14 (35 นา
+ ที)\n2. ข้อที่น่าออก 41214 หน่วยท
+ ี่ 14 (15 นาที)\n3. อ่าน 40101 หน่วยที
+ ่ 14 (35 นาที)\n4. ข้อที่น่าออก 40101 
+ หน่วยที่ 14 (15 นาที)\n5. ข้อเขีย
+ น 41214 เรื่อง จัดสรรชำระหนี้
+ หลายราย (30 นาที)\n\nเปิดแผน https://
+ tanaphon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 14 + 40101 หน่
+ วย 14
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d16@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270116T110000Z
+DTEND:20270116T131000Z
+SUMMARY:ติวสอบ: 41214 หน่วย 15 + 40101 หน่ว
+ ย 15
+DESCRIPTION:1. อ่าน 41214 หน่วยที่ 15 (35 นา
+ ที)\n2. ข้อที่น่าออก 41214 หน่วยท
+ ี่ 15 (15 นาที)\n3. อ่าน 40101 หน่วยที
+ ่ 15 (35 นาที)\n4. ข้อที่น่าออก 40101 
+ หน่วยที่ 15 (15 นาที)\n5. ข้อเขีย
+ น 41214 เรื่อง หักกลบหนี้กู้ก
+ ับค่าซ่อมรถ (30 นาที)\n\nเปิดแผ
+ น https://tanaphon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: 41214 หน่วย 15 + 40101 หน่
+ วย 15
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d17@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270117T020000Z
+DTEND:20270117T023000Z
+SUMMARY:วันหยุด
+DESCRIPTION:พักได้เต็มวัน ถ้ามีวั
+ นที่ค้างอยู่ เลือกเก็บแค่
+  1 วันก็พอ\n\nเปิดแผน https://tanaphon-create
+ .github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:วันหยุด
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d18@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270118T110000Z
+DTEND:20270118T131000Z
+SUMMARY:ติวสอบ: ไทยศึกษา หน่วย 1 แ
+ ละ 2
+DESCRIPTION:1. อ่าน ไทยศึกษา หน่วยที
+ ่ 1 (35 นาที)\n2. ข้อที่น่าออก ไท
+ ยศึกษา หน่วยที่ 1 (15 นาที)\n3. อ
+ ่าน ไทยศึกษา หน่วยที่ 2 (35 นา
+ ที)\n4. ข้อที่น่าออก ไทยศึกษา
+  หน่วยที่ 2 (15 นาที)\n5. ข้อเขีย
+ น 41214 เรื่อง กลฉ้อฉลเพื่อเห
+ ตุ (30 นาที)\n\nเปิดแผน https://tanaphon-create
+ .github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: ไทยศึกษา หน่วย 1
+  และ 2
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d19@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270119T110000Z
+DTEND:20270119T131000Z
+SUMMARY:ติวสอบ: ไทยศึกษา หน่วย 3 แ
+ ละ 4
+DESCRIPTION:1. อ่าน ไทยศึกษา หน่วยที
+ ่ 3 (35 นาที)\n2. ข้อที่น่าออก ไท
+ ยศึกษา หน่วยที่ 3 (15 นาที)\n3. อ
+ ่าน ไทยศึกษา หน่วยที่ 4 (35 นา
+ ที)\n4. ข้อที่น่าออก ไทยศึกษา
+  หน่วยที่ 4 (15 นาที)\n5. ข้อเขีย
+ น 41214 เรื่อง คนวิกลจริตก่อน
+ และหลังศาลสั่ง (30 นาที)\n\nเปิ
+ ดแผน https://tanaphon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: ไทยศึกษา หน่วย 3
+  และ 4
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d20@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270120T110000Z
+DTEND:20270120T131000Z
+SUMMARY:ติวสอบ: ไทยศึกษา หน่วย 5 แ
+ ละ 6
+DESCRIPTION:1. อ่าน ไทยศึกษา หน่วยที
+ ่ 5 (35 นาที)\n2. ข้อที่น่าออก ไท
+ ยศึกษา หน่วยที่ 5 (15 นาที)\n3. อ
+ ่าน ไทยศึกษา หน่วยที่ 6 (35 นา
+ ที)\n4. ข้อที่น่าออก ไทยศึกษา
+  หน่วยที่ 6 (15 นาที)\n5. ข้อเขีย
+ น 41214 เรื่อง คำมั่นให้รางวั
+ ลและการถอน (30 นาที)\n\nเปิดแผน
+  https://tanaphon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: ไทยศึกษา หน่วย 5
+  และ 6
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d21@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270121T110000Z
+DTEND:20270121T131000Z
+SUMMARY:ติวสอบ: ไทยศึกษา หน่วย 7 แ
+ ละ 8
+DESCRIPTION:1. อ่าน ไทยศึกษา หน่วยที
+ ่ 7 (35 นาที)\n2. ข้อที่น่าออก ไท
+ ยศึกษา หน่วยที่ 7 (15 นาที)\n3. อ
+ ่าน ไทยศึกษา หน่วยที่ 8 (35 นา
+ ที)\n4. ข้อที่น่าออก ไทยศึกษา
+  หน่วยที่ 8 (15 นาที)\n5. ข้อเขีย
+ น 41214 เรื่อง สำคัญผิดในทรัพ
+ ย์ (30 นาที)\n\nเปิดแผน https://tanaphon-create
+ .github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: ไทยศึกษา หน่วย 7
+  และ 8
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d22@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270122T110000Z
+DTEND:20270122T131000Z
+SUMMARY:ติวสอบ: ไทยศึกษา หน่วย 9 แ
+ ละ 10
+DESCRIPTION:1. อ่าน ไทยศึกษา หน่วยที
+ ่ 9 (35 นาที)\n2. ข้อที่น่าออก ไท
+ ยศึกษา หน่วยที่ 9 (15 นาที)\n3. อ
+ ่าน ไทยศึกษา หน่วยที่ 10 (35 นา
+ ที)\n4. ข้อที่น่าออก ไทยศึกษา
+  หน่วยที่ 10 (15 นาที)\n5. ข้อเขีย
+ น 41214 เรื่อง มัดจำและเลิกสั
+ ญญา (30 นาที)\n\nเปิดแผน https://tanaphon-cre
+ ate.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: ไทยศึกษา หน่วย 9
+  และ 10
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d23@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270123T110000Z
+DTEND:20270123T131000Z
+SUMMARY:ติวสอบ: ไทยศึกษา หน่วย 11 
+ และ 12
+DESCRIPTION:1. อ่าน ไทยศึกษา หน่วยที
+ ่ 11 (35 นาที)\n2. ข้อที่น่าออก ไท
+ ยศึกษา หน่วยที่ 11 (15 นาที)\n3. อ
+ ่าน ไทยศึกษา หน่วยที่ 12 (35 นา
+ ที)\n4. ข้อที่น่าออก ไทยศึกษา
+  หน่วยที่ 12 (15 นาที)\n5. ข้อเขีย
+ น 41214 เรื่อง บอกล้างเพราะถู
+ กข่มขู่และกำหนดเวลา (30 นาท
+ ี)\n\nเปิดแผน https://tanaphon-create.github.io/law40101/
+ #plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: ไทยศึกษา หน่วย 1
+ 1 และ 12
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d24@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270124T020000Z
+DTEND:20270124T023000Z
+SUMMARY:วันหยุด
+DESCRIPTION:พักได้เต็มวัน ถ้ามีวั
+ นที่ค้างอยู่ เลือกเก็บแค่
+  1 วันก็พอ\n\nเปิดแผน https://tanaphon-create
+ .github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:วันหยุด
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d25@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270125T110000Z
+DTEND:20270125T131000Z
+SUMMARY:ติวสอบ: ไทยศึกษา หน่วย 13 
+ และ 14
+DESCRIPTION:1. อ่าน ไทยศึกษา หน่วยที
+ ่ 13 (35 นาที)\n2. ข้อที่น่าออก ไท
+ ยศึกษา หน่วยที่ 13 (15 นาที)\n3. อ
+ ่าน ไทยศึกษา หน่วยที่ 14 (35 นา
+ ที)\n4. ข้อที่น่าออก ไทยศึกษา
+  หน่วยที่ 14 (15 นาที)\n5. ข้อเขีย
+ น 41214 เรื่อง หนี้ไม่มีกำหนด
+ เวลาและดอกเบี้ยผิดนัด (30 น
+ าที)\n\nเปิดแผน https://tanaphon-create.github.io/law
+ 40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: ไทยศึกษา หน่วย 1
+ 3 และ 14
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d26@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270126T110000Z
+DTEND:20270126T122000Z
+SUMMARY:ติวสอบ: ไทยศึกษา หน่วย 15
+DESCRIPTION:1. อ่าน ไทยศึกษา หน่วยที
+ ่ 15 (35 นาที)\n2. ข้อที่น่าออก ไท
+ ยศึกษา หน่วยที่ 15 (15 นาที)\n3. ข
+ ้อเขียน 41214 เรื่อง ผู้เยาว์
+ ซื้อของราคาแพง (แนวโจทย์ใ
+ นคลิป) (30 นาที)\n\nเปิดแผน https://tanap
+ hon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: ไทยศึกษา หน่วย 1
+ 5
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d27@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270127T110000Z
+DTEND:20270127T133000Z
+SUMMARY:ติวสอบ: สอบจำลอง 40101
+DESCRIPTION:1. สอบจำลอง 40101 จำนวน 120 ข้
+ อ (150 นาที)\n\nเปิดแผน https://tanaphon-create.g
+ ithub.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: สอบจำลอง 40101
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d28@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270128T110000Z
+DTEND:20270128T133000Z
+SUMMARY:ติวสอบ: สอบจำลองไทยศึกษ
+ า
+DESCRIPTION:1. สอบจำลองไทยศึกษา 120 ข้
+ อ (150 นาที)\n\nเปิดแผน https://tanaphon-create.g
+ ithub.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: สอบจำลองไทยศึก
+ ษา
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d29@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270129T110000Z
+DTEND:20270129T123000Z
+SUMMARY:ติวสอบ: ทวนข้อผิด 40101 และไ
+ ทยศึกษา
+DESCRIPTION:1. ทวนข้อที่ผิด 40101 (45 นาที
+ )\n2. ทวนข้อที่ผิด ไทยศึกษา (45 
+ นาที)\n\nเปิดแผน https://tanaphon-create.github.io/
+ law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: ทวนข้อผิด 40101 แล
+ ะไทยศึกษา
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d30@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270130T110000Z
+DTEND:20270130T134500Z
+SUMMARY:ติวสอบ: สอบจำลอง 41214 เต็มช
+ ุด
+DESCRIPTION:1. สอบจำลอง 41214 ปรนัย 60 ข้อ
+  (75 นาที)\n2. ข้อเขียน 41214 สุ่ม 3 ข
+ ้อ (90 นาที)\n\nเปิดแผน https://tanaphon-create
+ .github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: สอบจำลอง 41214 เต็
+ มชุด
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d31@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270131T020000Z
+DTEND:20270131T023000Z
+SUMMARY:วันหยุดสุดท้ายก่อนสอบ
+DESCRIPTION:พักได้เต็มวัน ถ้ามีวั
+ นที่ค้างอยู่ เลือกเก็บแค่
+  1 วันก็พอ\n\nเปิดแผน https://tanaphon-create
+ .github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:วันหยุดสุดท้ายก่อนสอ
+ บ
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d32@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270201T110000Z
+DTEND:20270201T123500Z
+SUMMARY:ติวสอบ: ทวนข้อผิด 41214 + ข้อ
+ เขียน
+DESCRIPTION:1. ทวนข้อที่ผิด 41214 (45 นาที
+ )\n2. ข้อเขียน 41214 เรื่อง ลูกหน
+ ี้ยินยอมโดยไม่ทักท้วง (30 น
+ าที)\n3. อ่านตัวบทเต็มของมาต
+ ราที่ตอบผิด (20 นาที)\n\nเปิดแผ
+ น https://tanaphon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: ทวนข้อผิด 41214 + ข้
+ อเขียน
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d33@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270202T110000Z
+DTEND:20270202T133000Z
+SUMMARY:ติวสอบ: สอบจำลอง 40101 รอบ 2
+DESCRIPTION:1. สอบจำลอง 40101 จำนวน 120 ข้
+ อ รอบ 2 (150 นาที)\n\nเปิดแผน https://tanap
+ hon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: สอบจำลอง 40101 รอบ 2
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d34@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270203T110000Z
+DTEND:20270203T133000Z
+SUMMARY:ติวสอบ: สอบจำลองไทยศึกษ
+ า รอบ 2
+DESCRIPTION:1. สอบจำลองไทยศึกษา 120 ข้
+ อ รอบ 2 (150 นาที)\n\nเปิดแผน https://tanap
+ hon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: สอบจำลองไทยศึก
+ ษา รอบ 2
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d35@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270204T110000Z
+DTEND:20270204T125000Z
+SUMMARY:ติวสอบ: ข้อเขียน 41214 รอบ 2
+DESCRIPTION:1. ข้อเขียน 41214 สุ่ม 3 ข้อ (90
+  นาที)\n2. ทวนวิธีเขียนตอบและ
+ คำที่บอกมาตรา (20 นาที)\n\nเปิด
+ แผน https://tanaphon-create.github.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: ข้อเขียน 41214 รอบ 2
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d36@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270205T110000Z
+DTEND:20270205T120000Z
+SUMMARY:ติวสอบ: ทวนเบาๆ ก่อนสอบ 41
+ 214
+DESCRIPTION:1. อ่าน “สำคัญ ต้องจำ” 41214
+  ทุกหน่วย (60 นาที)\n2. เตรียมบั
+ ตรและอุปกรณ์สอบ แล้วเข้าน
+ อนเร็ว\n\nเปิดแผน https://tanaphon-create.githu
+ b.io/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:ติวสอบ: ทวนเบาๆ ก่อนสอ
+ บ 41214
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x1@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270206T020000Z
+DTEND:20270206T050000Z
+SUMMARY:สอบ 41214
+DESCRIPTION:วันและเวลาจากตารางสอ
+ บรายวิชาของ มสธ. ดูเมื่อ 30 ธ
+ .ค. 2569 ให้ยืนยันวันและสนามส
+ อบของตัวเองในระบบ มสธ. อีก
+ ครั้ง\n\nเปิดแผน https://tanaphon-create.github.i
+ o/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:สอบ 41214
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2H30M
+DESCRIPTION:สอบ 41214
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x2@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270207T020000Z
+DTEND:20270207T050000Z
+SUMMARY:สอบ 40101
+DESCRIPTION:วันและเวลาจากตารางสอ
+ บรายวิชาของ มสธ. ดูเมื่อ 30 ธ
+ .ค. 2569 ให้ยืนยันวันและสนามส
+ อบของตัวเองในระบบ มสธ. อีก
+ ครั้ง\n\nเปิดแผน https://tanaphon-create.github.i
+ o/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:สอบ 40101
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2H30M
+DESCRIPTION:สอบ 40101
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x3@law40101-plan
+DTSTAMP:20261230T000000Z
+DTSTART:20270207T063000Z
+DTEND:20270207T093000Z
+SUMMARY:สอบ 10151 ไทยศึกษา
+DESCRIPTION:วันและเวลาจากตารางสอ
+ บรายวิชาของ มสธ. ดูเมื่อ 30 ธ
+ .ค. 2569 ให้ยืนยันวันและสนามส
+ อบของตัวเองในระบบ มสธ. อีก
+ ครั้ง\n\nเปิดแผน https://tanaphon-create.github.i
+ o/law40101/#plan
+URL:https://tanaphon-create.github.io/law40101/#plan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:สอบ 10151 ไทยศึกษา
+END:VALARM
+END:VEVENT
+END:VCALENDAR
