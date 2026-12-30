@@ -305,18 +305,21 @@ const today = () => { const d = new Date(); return Math.round((new Date(d.getFul
 const dayName = i => new Date(2026, 11, 31 + i).toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' });
 const did = i => !!(S.pd || {})[i];
 const KIND = { study: 'เรียน', mock: 'สอบจำลอง', rev: 'ทวน', rest: 'หยุด', exam: 'สอบจริง' };
-// 10 ข้อที่น่าออก: ข้อที่แบบฝึกถามซ้ำก่อนและหลังเรียน แล้วต่อด้วยข้อจากคลิป และข้อเก็ง
+// ข้อที่น่าออก 15 ข้อ: ก่อน-หลังเรียน 8 (ข้อที่ถามซ้ำมาก่อน) + ตามผลลัพธ์ 4 (กระจายทั้งหน่วย) + จากคลิป 3; ไทยศึกษาใช้ทุกข้อที่มี
 function hot(k) {
-  if (k[0] === 't') return [...ids(k, 'pred'), ...ids(k, 'clip')].slice(0, 10);
-  const g = s => { const o = new Set(); s = s.replace(/[\s“”"().,]/g, ''); for (let i = 0; i < s.length - 1; i++) o.add(s.slice(i, i + 2)); return o; };
-  const of = q => g(q.t + q.c[q.a]), pre = ids(k, 'pre').map(id => of(Q[id]));
-  const rep = ids(k, 'post').filter(id => { const b = of(Q[id]); return pre.some(a => 2 * [...a].filter(x => b.has(x)).length / (a.size + b.size) > .7); }).slice(0, 6);
-  const l = [...rep, ...ids(k, 'clip').slice(0, 4)];
-  return [...l, ...ids(k, 'pred').slice(0, 10 - l.length)];
+  if (k[0] === 't') return ids(k);
+  const g = id => { const o = new Set(), q = Q[id], s = (q.t + q.c[q.a]).replace(/[\s“”"().,]/g, ''); for (let i = 0; i < s.length - 1; i++) o.add(s.slice(i, i + 2)); return o; };
+  const same = (a, b) => 2 * [...a].filter(x => b.has(x)).length / (a.size + b.size) > .7;
+  const pre = ids(k, 'pre').map(id => [id, g(id)]), post = ids(k, 'post').map(id => [id, g(id)]), got = [];
+  const add = x => { if (got.length < 8 && !got.some(y => same(x[1], y[1]))) got.push(x); };
+  post.filter(x => pre.some(y => same(x[1], y[1]))).forEach(add);
+  post.forEach((x, i) => { add(x); if (pre[i]) add(pre[i]); });
+  const goal = ids(k, 'goal');
+  return [...got.map(x => x[0]), ...[0, 1, 2, 3].map(i => goal[Math.floor(i * goal.length / 4)]), ...ids(k, 'clip').slice(0, 3)];
 }
 const job = ([t, m, a, n]) => {
   const [k, v] = [a.split(':')[0], a.slice(a.indexOf(':') + 1)], e = k === 'es' && ES[v];
-  const s = [e ? 'เรื่อง ' + e.t : k === 'hot' ? '10 ข้อ เฉลยทันที' : '', n || '', m ? `ราว ${m} นาที` : ''].filter(Boolean).join(' · ');
+  const s = [e ? 'เรื่อง ' + e.t : k === 'hot' ? `${v[0] === 't' ? ids(v).length : 15} ข้อ เฉลยทันที` : '', n || '', m ? `ราว ${m} นาที` : ''].filter(Boolean).join(' · ');
   const x = `${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}`;
   return !a ? `<p>${x}</p>` : k === 'url' ? `<p><a href="${v}" target="_blank" rel="noopener">${esc(t)}</a></p>` : `<button data-job="${a}">${x}</button>`;
 };
@@ -333,7 +336,7 @@ function planPage() {
   ${late.length ? `<p><b>ค้างอยู่ ${late.length} วัน</b> วันที่ค้างนานสุดคือ <a href="#plan-${late[0]}">${dayName(late[0])}</a> ใช้วันหยุดเก็บได้ ถ้าไม่ทันให้ทำ 41214 ก่อน เพราะมีข้อเขียน</p>` : ''}
   ${remind()}
   ${[['ปีใหม่ และ 41214 คู่กับ 40101', 0, 10], ['41214 คู่กับ 40101 จนครบ', 10, 17], ['ไทยศึกษา และฝึกข้อเขียน', 17, 24], ['ไทยศึกษาที่เหลือ และสอบจำลองรอบแรก', 24, 31], ['ทวนรอบสุดท้าย และสอบจริง', 31, 39]].map(([h, a, b]) => `<h2 class="part">${dayName(a).split(' ').slice(1).join(' ')} – ${dayName(b - 1).split(' ').slice(1).join(' ')}<br>${h}</h2>${PLAN.slice(a, b).map((x, i) => dayRow(a + i)).join('')}`).join('')}
-  <h2>ข้อที่น่าออกเลือกจากอะไร</h2><ul><li>40101 และ 41214 เริ่มจากข้อที่แบบฝึกของ มสธ. ถามซ้ำทั้งก่อนเรียนและหลังเรียน ต่อด้วยเรื่องที่อาจารย์เน้นในคลิป และข้อเก็ง</li><li>ไทยศึกษา มาจากเรื่องที่อาจารย์เน้นในคลิปติว</li><li>ข้อเขียน เลือกจากหน่วยเน้นของ มสธ. และหัวข้อในแนวข้อสอบ 33 ข้อของไฟล์การบ้าน</li></ul><p class="mute">ไม่ใช่ข้อสอบจริง และไม่ได้รับประกันว่าจะออก</p>
+  <h2>ข้อที่น่าออกเลือกจากอะไร</h2><ul><li>40101 และ 41214 หน่วยละ 15 ข้อ คือก่อนเรียนและหลังเรียน 8 ข้อ โดยเอาข้อที่ถามซ้ำก่อน ตามผลลัพธ์การเรียนรู้ 4 ข้อ และเรื่องจากคลิปอาจารย์ 3 ข้อ</li><li>ถ้ามีเวลา ทำก่อนเรียนและหลังเรียนให้ครบ 20 ข้อในหน้าแบบทดสอบของหน่วย</li><li>ไทยศึกษา มาจากเรื่องที่อาจารย์เน้นในคลิปติว</li><li>ข้อเขียน เลือกจากหน่วยเน้นของ มสธ. และหัวข้อในแนวข้อสอบ 33 ข้อของไฟล์การบ้าน</li></ul><p class="mute">ไม่ใช่ข้อสอบจริง และไม่ได้รับประกันว่าจะออก</p>
   ${examBox()}`;
   wirePlan();
 }

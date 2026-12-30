@@ -9,17 +9,19 @@ BEGIN:VEVENT
 UID:d0@law40101-plan
 DTSTAMP:20261230T000000Z
 DTSTART:20261231T123000Z
-DTEND:20261231T144000Z
+DTEND:20261231T145500Z
 SUMMARY:ติวสอบ: 41214 หน่วย 1 + 40101 หน่ว
  ย 1
 DESCRIPTION:1. อ่าน 41214 หน่วยที่ 1 (35 นาท
  ี)\n2. ข้อที่น่าออก 41214 หน่วยที
  ่ 1 (15 นาที)\n3. อ่าน 40101 หน่วยที่ 1
   (35 นาที)\n4. ข้อที่น่าออก 40101 หน
- ่วยที่ 1 (15 นาที)\n5. ข้อเขียน 41214
-  เรื่อง ผู้เยาว์ทำหลายนิต
- ิกรรม (30 นาที)\n\nเปิดแผน https://tanaph
- on-create.github.io/law40101/#plan
+ ่วยที่ 1 (15 นาที)\n5. อ่านวิธีเข
+ ียนตอบก่อนทำข้อเขียน (15 นา
+ ที)\n6. ข้อเขียน 41214 เรื่อง ผู้
+ เยาว์ทำหลายนิติกรรม (30 นาท
+ ี)\n\nเปิดแผน https://tanaphon-create.github.io/law40101/
+ #plan
 URL:https://tanaphon-create.github.io/law40101/#plan
 TRANSP:TRANSPARENT
 BEGIN:VALARM
