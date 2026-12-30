@@ -280,13 +280,41 @@ function exam3() {
   app.innerHTML = `<h1 tabindex="-1">ลองข้อเขียน 3 ข้อ</h1><p>สุ่มจากหน่วยเน้นของภาค 1/2569 ให้เวลาข้อละ 30 นาที เขียนให้ครบก่อนเปิดแนวคำตอบ</p><p class="mute">สิ่งที่พิมพ์เก็บไว้ในเครื่องนี้เท่านั้น ถ้าเคยร่างข้อนี้ไว้ จะเห็นข้อความเดิม</p>${l.map(id => essayHtml(id, 1)).join('')}<div class="grid"><button class="primary" data-exam>สุ่มชุดใหม่</button><button data-go="civil-write">ทวนวิธีเขียนตอบ</button></div>`;
   wireEssay();
 }
+// แผนอ่านก่อนสอบที่สนามสอบ 30–31 ม.ค. 2570: วันที่ 1 = 31 ธ.ค. 2569
+const DAY0 = new Date(2026, 11, 31), PLAN = (() => {
+  const go = (h, t) => `<a href="#${h}">${t}</a>`, es = go('civil-essay', 'เขียนตอบ 1 ข้อ');
+  const p = [1, 3, 4, 6, 7, 9, 10, 12, 13, 2, 5, 8, 11, 14, 15].map((n, i) => [go('uc' + n, `41214 หน่วยที่ ${n}`), go('u' + (i + 1), `40101 หน่วยที่ ${i + 1}`), go(`uc${n}-essay`, 'เขียนตอบ 1 ข้อ')]);
+  for (let n = 1; n <= 15; n += 2) p.push([go('ut' + n, `ไทยศึกษา หน่วยที่ ${n}`), ...(n < 15 ? [go('ut' + (n + 1), `ไทยศึกษา หน่วยที่ ${n + 1}`)] : []), es]);
+  return p.concat([
+    [go('guess-civil', '41214 สอบจำลองปรนัย 60 ข้อ'), go('civil-write', 'ลองข้อเขียน 3 ข้อ ใน 90 นาที')],
+    [go('guess', '40101 สอบจำลอง 120 ข้อ')],
+    [go('guess-thai', 'ไทยศึกษา สอบจำลอง 120 ข้อ')],
+    [go('civil', '41214 ทวนข้อที่ผิด'), go('civil-write', 'ลองข้อเขียนอีก 3 ข้อ')],
+    [go('home', '40101 ทวนข้อที่ผิด'), go('thai', 'ไทยศึกษา ทวนข้อที่ผิด')],
+    ['อ่านซ้ำเฉพาะหน่วยที่ผิดเยอะ และทวนมาตราสำคัญของ 41214'],
+    ['อ่านกล่อง “สำคัญ ต้องจำ” ของวิชาที่สอบวันแรก เตรียมบัตรและอุปกรณ์สอบ แล้วเข้านอนเร็ว']]);
+})();
+const today = () => { const d = new Date(); return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - DAY0) / 864e5); };
+const dayName = i => new Date(2026, 11, 31 + i).toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' });
+const planRow = i => `<section class="box"><p><b>${dayName(i)}</b>${i === today() ? ' · วันนี้' : ''}</p><ul class="go">${PLAN[i].map(x => `<li>${x}</li>`).join('')}</ul><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-day="${i}" ${(S.plan || {})[i] ? 'checked' : ''} style="width:22px;height:22px">ทำแล้ว</label></section>`;
+const wirePlan = () => app.querySelectorAll('[data-day]').forEach(c => c.onchange = () => { S.plan = Object.assign({}, S.plan, { [c.dataset.day]: c.checked }); save(); });
+function planPage() {
+  const n = today(), late = PLAN.map((x, i) => i).filter(i => i < n && !(S.plan || {})[i]);
+  where.textContent = 'แผนอ่าน';
+  app.innerHTML = `<h1 tabindex="-1">แผนอ่าน 30 วันก่อนสอบ</h1><p>สำหรับสอบที่สนามสอบ 30–31 ม.ค. 2570 เริ่ม 31 ธ.ค. 2569</p>
+  <section class="box"><h2>แต่ละหน่วยทำแบบนี้</h2><ol><li>อ่านกล่อง “สำคัญ ต้องจำ” และสรุป</li><li>ทำแบบทดสอบของหน่วย</li><li>ทวนเฉพาะข้อที่ผิด</li></ol><p>ถ้าวันไหนไม่ทัน ให้ทำ 41214 ก่อน เพราะมีข้อเขียน</p></section>
+  ${late.length ? `<p><b>ค้างอยู่ ${late.length} วัน</b> ไล่ทำจากวันที่ค้างก่อน หรือใช้ช่วง 23–28 ม.ค. เก็บตก</p>` : ''}
+  ${[['31 ธ.ค.–14 ม.ค. 41214 คู่กับ 40101', 0, 15], ['15–22 ม.ค. ไทยศึกษา และฝึกเขียน', 15, 23], ['23–29 ม.ค. สอบจำลองและทวน', 23, 30]].map(([h, a, b]) => `<h2 class="part">${h}</h2>${PLAN.slice(a, b).map((x, i) => planRow(a + i)).join('')}`).join('')}`;
+  wirePlan();
+}
 function home() {
   const U = sub().units, civil = S.sub === 'c', thai = S.sub === 't', eAll = Object.keys(ES).filter(id => ES[id].sub === S.sub), eOk = eAll.filter(id => (S.es[id] || {}).ok).length;
   where.textContent = `หน่วยที่ 1–${U.length}`;
   const days = Math.ceil((new Date(2027, 0, 30) - new Date()) / 864e5), w = wrong().length, z = S.quiz;
   app.innerHTML = `<nav class="tabs" style="margin:0 0 18px" aria-label="เลือกวิชา">${Object.keys(SUB).map(s => `<button data-go="${SUB[s].home}" aria-pressed="${s === S.sub}">${SUB[s].code}<br><small>${SUB[s].short}</small></button>`).join('')}</nav>
   <h1 tabindex="-1">${sub().name}</h1>
-  <p class="mute">${days > 0 ? `เหลืออีก ${days} วัน ถึงสอบปลายภาค 30–31 ม.ค. 2570 · ถ้าเลือกสอบออนไลน์ สอบ 6–7 ก.พ. 2570` : 'ขอให้สอบผ่านฉลุย'}</p>
+  <p class="mute">${days > 0 ? `เหลืออีก ${days} วัน ถึงสอบที่สนามสอบ 30–31 ม.ค. 2570` : 'ขอให้สอบผ่านฉลุย'}</p>
+  ${PLAN[today()] ? `<h2>แผนวันนี้</h2>${planRow(today())}` : ''}${days > 0 ? '<div class="grid"><button data-go="plan">ดูแผนอ่าน 30 วัน<small>31 ธ.ค. – 29 ม.ค. ครบทั้ง 3 วิชา</small></button></div>' : ''}
   ${z && !z.end && Q[z.ids[0]].sub === S.sub ? `<div class="grid"><button class="primary" data-go="quiz">ทำต่อ: ${esc(z.title)}<small>ถึงข้อ ${z.i + 1} จาก ${z.ids.length}</small></button></div>` : ''}
   <section class="box"><h2>เวลาน้อย อ่านตามนี้</h2><ol>
   <li>อ่านกล่อง “สำคัญ ต้องจำ” แถบไฮไลต์ และจุดหลอกของหน่วย ราว 10 นาที</li>
@@ -305,6 +333,7 @@ function home() {
   <button data-wrong ${w ? '' : 'disabled'}>ทวนข้อที่ผิด<small>${w ? `ค้างอยู่ ${w} ข้อ` : 'ยังไม่มีข้อผิดค้างอยู่'}</small></button></div>
   <h2>ที่มาของข้อสอบ</h2>
   <p>${thai ? 'สรุปและข้อสอบวิชานี้มีเรื่องที่อาจารย์เน้นในคลิปติวเข้มไทยศึกษา ภาค 1/2569 และเรื่องที่พบเพิ่มในแนวข้อสอบที่นักศึกษาเผยแพร่กัน ทุกหัวข้อและเฉลยทุกข้อมีเลขหน้าของเอกสารการสอน 10151 กำกับไว้ เช่น หน้า 3-12 คือหน่วยที่ 3 หน้า 12 ซึ่งตรงกับหน้า 12 ของไฟล์ PDF หน่วยที่ 3 ข้อสอบทุกข้อแต่งขึ้นใหม่ จึงไม่ใช่ข้อสอบจริง และเรื่องที่ไม่ได้อยู่ในนี้ก็ยังอาจออกสอบได้' : civil ? 'ข้อก่อนเรียนและหลังเรียนทั้ง 15 หน่วยคัดจากแบบฝึกปฏิบัติ 41214 คำตอบตรงตามเฉลยในแบบฝึก ยกเว้นข้อที่เฉลยน่าจะพิมพ์ผิด ซึ่งมีหมายเหตุกำกับไว้ ส่วนเหตุผลสั้นๆ เขียนขึ้นใหม่ ข้อชุดอื่นและข้อเขียนแต่งขึ้นใหม่จากเอกสารการสอน คลิปสอนของ มสธ. และประมวลกฎหมายแพ่งและพาณิชย์ จึงไม่ใช่ข้อสอบจริง ตัวบทในเฉลยเป็นใจความย่อ ก่อนสอบควรอ่านถ้อยคำเต็มในประมวลด้วย' : 'ข้อก่อนเรียนและหลังเรียนทั้ง 15 หน่วยคัดจากแบบฝึกปฏิบัติ 40101 คำตอบตรงตามเฉลยในแบบฝึก ส่วนเหตุผลสั้นๆ เขียนขึ้นใหม่ ชุดจากคลิป แต่งขึ้นใหม่จากเรื่องที่อาจารย์เน้นในคลิปสอนของ มสธ. ส่วนชุดตามผลลัพธ์และข้อเก็งแต่งขึ้นใหม่จากเนื้อหาและแนวตอบกิจกรรมในเอกสารการสอน เพื่ออุดประเด็นที่แบบฝึกยังไม่ถาม จึงไม่ใช่ข้อสอบจริง'}</p>`;
+  wirePlan();
 }
 
 function unit(u, tab) {
@@ -390,6 +419,7 @@ function render() {
   const h = location.hash.slice(1), m = /^u([ct]?\d+)(-quiz|-essay)?$/.exec(h), u = m && uOf(m[1]);
   if (u) { use(u.sub); unit(u, m[2] === '-essay' && !u.essay ? '' : m[2]); }
   else if (h === 'quiz') { use(S.quiz ? Q[S.quiz.ids[0]].sub : S.sub); quiz(); }
+  else if (h === 'plan') planPage();
   else if (h === 'civil-essay') { use('c'); essays(); }
   else if (h === 'civil-write') { use('c'); write(); }
   else if (h === 'civil-exam') { use('c'); exam3(); }
