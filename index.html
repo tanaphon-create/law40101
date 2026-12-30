@@ -22,7 +22,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 var(--body);-webkit-text-size-adjust:100%;overflow-wrap:break-word}
 h1,h2,h3,button,.bar,.tabs{font-family:var(--head)}
-h1,h2,h3{line-height:1.4;margin:0;text-wrap:balance}
+h1,h2,h3{line-height:1.4;margin:0;text-wrap:pretty}
 h1{font-size:clamp(1.6rem,5vw,2.1rem);font-weight:700}
 h2{font-size:1.25rem;font-weight:700;margin:2.2rem 0 .6rem}
 .part{margin-top:2.8rem;padding:.55rem .9rem;background:var(--soft);border-radius:10px;color:var(--main)}
@@ -50,14 +50,26 @@ h1:focus,h2:focus{outline:none}
 .box{background:var(--soft);border-radius:12px;padding:14px 18px;margin:14px 0}
 .box h2{margin:0 0 .3rem;font-size:1.08rem}
 ul,ol{margin:.3rem 0;padding-left:1.3em}
-li{margin:.45rem 0}
+li{margin:.75rem 0}
+li,td,p,.ans{text-wrap:pretty}
+.pts{margin:.15rem 0 0;padding-left:1.15em;list-style:"– "}
+.pts li{margin:.2rem 0}
+.en{color:var(--mute);font-size:.9em}
+mark .en{color:inherit}
+.ans{padding:0 0 14px 1.1em}
+.key{background:none;border:2px solid var(--main)}
+.key h2{color:var(--main)}
+.key li::marker{font-weight:600;color:var(--main)}
+.key small{display:block;color:var(--mute);font-size:.84rem;line-height:1.5}
 .tabs{display:flex;gap:4px;margin:20px 0 0;border-bottom:1px solid var(--line)}
 .tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mute)}
 .tabs button[aria-pressed=true]{color:var(--main);border-color:var(--main)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.65}
-th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}
 th{font-family:var(--head);color:var(--mute);font-size:.92rem}
+.pair{table-layout:fixed}
+td .pts{margin:0}
 details{border-bottom:1px solid var(--line)}
 summary{font:600 1.03rem/1.6 var(--head);padding:12px 0;min-height:48px;cursor:pointer}
 details p{margin:0 0 14px;padding-left:1.1em}
@@ -82,6 +94,16 @@ textarea{width:100%;min-height:9rem;font:400 1rem/1.7 var(--body);color:inherit;
 .es h4{font:600 1rem/1.5 var(--head);color:var(--main);margin:.8rem 0 .2rem}
 .es label{display:flex;gap:10px;align-items:center;min-height:48px}
 .es input{width:20px;height:20px;accent-color:var(--main)}
+@media (max-width:600px){
+.stack,.stack tbody,.stack tr,.stack td{display:block}
+.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stack tr{padding:12px 0;border-bottom:1px solid var(--line)}
+.stack td{padding:0 6px 0 0;border:0}
+.stack td+td{margin-top:4px}
+.stack td:first-child{font-weight:600;font-family:var(--head);font-size:1.05rem}
+.stack td:empty{display:none}
+.stack td[data-l]::before{content:attr(data-l);display:block;font:600 .84rem/1.5 var(--head);color:var(--mute);margin-top:6px}
+}
 @media (max-width:480px){.wrap{padding:0 16px 56px}.unit{gap:4px 12px}}
 </style>
 </head>
@@ -136,6 +158,7 @@ textarea{width:100%;min-height:9rem;font:400 1rem/1.7 var(--body);color:inherit;
 <script src="data/t13.js"></script>
 <script src="data/t14.js"></script>
 <script src="data/t15.js"></script>
+<script src="data/key.js"></script>
 <script>
 {
 const SUB = {
@@ -163,6 +186,45 @@ const use = s => { if (S.sub !== s) { S.sub = s; save(); } const b = document.ge
 const app = document.getElementById('app'), where = document.getElementById('where');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const hl = s => esc(s).replace(/==(.+?)==/g, '<mark>$1</mark>');
+const en = h => h.replace(/\(([A-Z][A-Za-zÀ-ÿ0-9 .,'’:&;-]+)\)/g, '<span class="en">($1)</span>');
+// จัดบรรทัด: แยกข้อที่คั่นด้วย · เป็นรายการ และขึ้นบรรทัดใหม่ก่อนข้อยกเว้นในประโยคยาว
+function cut(s) {
+  const out = []; let b = '', d = 0, m = false;
+  for (let i = 0; i < s.length; i++) {
+    if (s.startsWith('==', i)) { m = !m; b += '=='; i++; continue; }
+    if (s[i] === '(') d++; else if (s[i] === ')') d = Math.max(0, d - 1);
+    if (!d && s.startsWith(' · ', i)) { out.push(m ? b + '==' : b); b = m ? '==' : ''; i += 2; continue; }
+    b += s[i];
+  }
+  return [...out, b];
+}
+const plain = s => s.replace(/==/g, ''), even = s => s.split('==').length % 2 === 1;
+function brk(s) {
+  if (plain(s).length <= 80) return en(hl(s));
+  const out = []; let from = 0;
+  for (const x of s.matchAll(/ (?=(?:==)?(?:แต่(?!ละ)|เว้นแต่|ยกเว้น|ส่วน(?!ใหญ่|มาก|ที่|ตัว|กลาง|รวม|แบ่ง|หนึ่ง|ของ)))/g)) {
+    const a = s.slice(from, x.index), z = s.slice(x.index + 1), o = s.slice(0, x.index);
+    if (plain(a).length < 25 || plain(z).length < 20 || !even(o) || o.split('(').length !== o.split(')').length) continue;
+    out.push(a); from = x.index + 1;
+  }
+  return [...out, s.slice(from)].map(t => en(hl(t))).join('<br>');
+}
+function fmt(s) {
+  s = String(s); const c = cut(s);
+  if (c.length < 2 || (plain(s).length <= 38 && c.length < 3)) return brk(s);
+  const x = /^(.{2,80}?): (.+)$/.exec(c[0]), ok = x && even(x[1]);
+  if (ok) c[0] = x[2];
+  return `${ok ? brk(x[1]) + ':' : ''}<ul class="pts">${c.map(t => `<li>${brk(t)}</li>`).join('')}</ul>`;
+}
+// ตารางเทียบสองฝั่ง ไม่ยุบเป็นรายการบนมือถือ เพราะคอลัมน์แรกไม่ใช่หัวแถว
+const PAIR = ['ส่งเสริมการพัฒนา', 'สินส่วนตัว', 'สารบัญญัติ', 'การใช้ (application)', 'ข้อดี', 'รับ', 'โมฆะ', 'พอเพียง', 'ทำของใช้'];
+function tbl(t) {
+  const pair = t[0].length === 2 && PAIR.includes(plain(t[0][0]));
+  const len = c => plain(String(c)).length, wide = t[0].length > 2, st = t.slice(1).some(r => r.some((c, i) => len(c) > (wide ? 16 : i ? 45 : 30)));
+  return `<div class="scroll"><table class="${pair ? 'pair' : st ? 'stack' : ''}"><thead><tr>${t[0].map(c => `<th scope="col">${hl(c)}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(r => `<tr>${r.map((c, i) => `<td${wide && i ? ` data-l="${esc(plain(t[0][i]))}"` : ''}>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const TAG = { 'ย้ำ': 'อาจารย์ย้ำ', 'คลิป': 'จากคลิปอาจารย์', 'ซ้ำ': 'แบบฝึกถามซ้ำ', 'หลอก': 'สลับกันง่าย' };
+const keyBox = u => { const k = (window.KEYS || {})[u.k]; return k ? `<section class="box key"><h2>สำคัญ ต้องจำ</h2><ol>${k.map(([g, x]) => `<li>${fmt(x)}<small>${TAG[g]}</small></li>`).join('')}</ol></section>` : ''; };
 const right = (q, c) => c === q.a || q.alt.includes(c);
 const ids = (k, s) => Object.keys(Q).filter(id => Q[id].u === k && (!s || Q[id].s === s));
 const wrong = () => Object.keys(S.ans).filter(id => Q[id] && Q[id].sub === S.sub && !right(Q[id], S.ans[id]));
@@ -186,7 +248,7 @@ function home() {
   <p class="mute">${days > 0 ? `เหลืออีก ${days} วัน ถึงวันสอบ 7–8 ก.พ. 2570` : 'ขอให้สอบผ่านฉลุย'}</p>
   ${z && !z.end && Q[z.ids[0]].sub === S.sub ? `<div class="grid"><button class="primary" data-go="quiz">ทำต่อ: ${esc(z.title)}<small>ถึงข้อ ${z.i + 1} จาก ${z.ids.length}</small></button></div>` : ''}
   <section class="box"><h2>เวลาน้อย อ่านตามนี้</h2><ol>
-  <li>อ่านแถบไฮไลต์กับจุดหลอกของหน่วย ราว 10 นาที</li>
+  <li>อ่านกล่อง “สำคัญ ต้องจำ” แถบไฮไลต์ และจุดหลอกของหน่วย ราว 10 นาที</li>
   ${thai ? `<li>ทำข้อสอบของหน่วยนั้นทันที ราว 10–13 ข้อ แล้วทวนเฉพาะข้อที่ผิด</li>
   <li>ครบทุกหน่วยแล้ว ลองสอบจำลอง 120 ข้อ หน่วยละ 8 ข้อเท่าข้อสอบจริง</li></ol><p>อาจารย์ผู้ติวบอกว่า ข้อสอบมี 120 ข้อ เรียงตามหน่วย ผ่านที่ 72 คะแนน และมีคะแนนกิจกรรมช่วยได้ถึง 20 คะแนน</p></section>` : civil ? `<li>ทำก่อนเรียนและหลังเรียน 20 ข้อก่อน เพราะเป็นข้อจากแบบฝึกปฏิบัติของวิชา มีครบทุกหน่วย</li>
   <li>ทำชุดอื่นต่อ แล้วทวนเฉพาะข้อที่ผิด</li>
@@ -206,11 +268,11 @@ function home() {
 function unit(u, tab) {
   where.textContent = `หน่วยที่ ${u.no}`;
   const essay = () => `<p class="mute">ร่างคำตอบเองก่อน แล้วค่อยเปิดเฉลย สิ่งที่พิมพ์เก็บไว้ในเครื่องนี้เท่านั้น</p>${Object.keys(ES).filter(id => ES[id].u === u.k).map(essayHtml).join('')}`;
-  const sum = `<section class="box"><h2>สอบแล้วต้องทำได้</h2><ul>${u.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul></section>
+  const sum = `${keyBox(u)}<section class="box"><h2>สอบแล้วต้องทำได้</h2><ul>${u.goals.map(g => `<li>${brk(g)}</li>`).join('')}</ul></section>
   <h2>ตอบผลลัพธ์รายตอนให้ได้</h2><p class="mute">ลองตอบเองก่อน แล้วแตะเพื่อดูคำตอบย่อ</p>
-  ${u.out.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${hl(b)}</p></details>`).join('')}
-  ${u.sum.map(b => (b.p ? `<h2 class="part">${esc(b.p)}</h2>` : '') + (u.sum[0].p ? `<h3 class="sub">${hl(b.h)}</h3>` : `<h2>${hl(b.h)}</h2>`) + (b.r ? `<p class="mute">อ่านในเล่ม หน้า ${esc(b.r)}</p>` : '') + (b.t ? `<div class="scroll"><table><thead><tr>${b.t[0].map(c => `<th scope="col">${hl(c)}</th>`).join('')}</tr></thead><tbody>${b.t.slice(1).map(r => `<tr>${r.map(c => `<td>${hl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '') + (b.b ? `<ul>${b.b.map(x => `<li>${hl(x)}</li>`).join('')}</ul>` : '')).join('')}
-  <h2>จุดหลอกที่ต้องระวัง</h2><ul>${u.traps.map(x => `<li>${hl(x)}</li>`).join('')}</ul>
+  ${u.out.map(([a, b]) => `<details><summary>${esc(a)}</summary><div class="ans">${fmt(b)}</div></details>`).join('')}
+  ${u.sum.map(b => (b.p ? `<h2 class="part">${esc(b.p)}</h2>` : '') + (u.sum[0].p ? `<h3 class="sub">${hl(b.h)}</h3>` : `<h2>${hl(b.h)}</h2>`) + (b.r ? `<p class="mute">อ่านในเล่ม หน้า ${esc(b.r)}</p>` : '') + (b.t ? tbl(b.t) : '') + (b.b ? `<ul>${b.b.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : '')).join('')}
+  <h2>จุดหลอกที่ต้องระวัง</h2><ul>${u.traps.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>
   <div class="grid"><button class="primary" data-go="u${u.k}-quiz">ไปทำแบบทดสอบ</button></div>`;
   const row = (s, name, note) => { const t = stat(ids(u.k, s)); return `<button data-set="${s || 'all'}">${name}<small>${note}<br>${t.done ? `ถูก ${t.ok} จากที่ทำ ${t.done} ข้อ` : 'ยังไม่ทำ'}</small></button>`; };
   const quiz = `<p class="mute">เฉลยทันทีทุกข้อ พร้อมเหตุผลสั้นๆ</p><div class="grid">${u.pre.length ? row('pre', 'ก่อนเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ') + row('post', 'หลังเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ') : ''}${u.goal.length ? row('goal', `ตามผลลัพธ์ ${u.goal.length} ข้อ`, 'แนวก่อนและหลังเรียน แต่งใหม่ให้ครบทุกผลลัพธ์') : ''}${u.pred.length ? row('pred', `ข้อเก็ง ${u.pred.length} ข้อ`, 'แต่งใหม่จากเนื้อหาในเล่ม') : ''}${u.clip ? row('clip', `จากคลิป ${u.clip.length} ข้อ`, 'แต่งใหม่จากเรื่องที่อาจารย์เน้นในคลิป มสธ.') : ''}${u.pre.length ? row('', `ทำรวด ${ids(u.k).length} ข้อ`, 'ครบทุกชุดของหน่วยนี้') : ''}</div>`;
@@ -224,7 +286,7 @@ function essayHtml(id) {
   const e = ES[id], v = S.es[id] || {};
   return `<section class="es" data-es="${id}"><h3 class="sub">ข้อ ${e.n} ${esc(e.t)}</h3><p>${esc(e.q)}</p>
   <textarea aria-label="ร่างคำตอบข้อ ${e.n} ${esc(e.t)}" placeholder="หลักกฎหมาย / วินิจฉัย / สรุป">${esc(v.txt || '')}</textarea>
-  <details><summary>ดูแนวคำตอบ</summary><h4>หลักกฎหมาย</h4><ul>${e.law.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h4>วินิจฉัย</h4><ul>${e.ap.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h4>สรุป</h4><p>${esc(e.end)}</p>${e.warn ? `<h4>ข้อควรระวัง</h4><p>${esc(e.warn)}</p>` : ''}</details>
+  <details><summary>ดูแนวคำตอบ</summary><h4>หลักกฎหมาย</h4><ul>${e.law.map(x => `<li>${fmt(x)}</li>`).join('')}</ul><h4>วินิจฉัย</h4><ul>${e.ap.map(x => `<li>${fmt(x)}</li>`).join('')}</ul><h4>สรุป</h4><p>${esc(e.end)}</p>${e.warn ? `<h4>ข้อควรระวัง</h4><p>${esc(e.warn)}</p>` : ''}</details>
   <label><input type="checkbox" ${v.ok ? 'checked' : ''}>ตอบได้ครบทั้ง 3 ส่วนแล้ว</label></section>`;
 }
 function wireEssay() {
@@ -236,7 +298,7 @@ function wireEssay() {
 }
 function essays() {
   where.textContent = 'ข้อเขียน';
-  app.innerHTML = `<h1 tabindex="-1">ฝึกข้อเขียนวินิจฉัย</h1><p class="mute">ร่างคำตอบเองก่อน แล้วค่อยเปิดเฉลย สิ่งที่พิมพ์เก็บไว้ในเครื่องนี้เท่านั้น</p>${SUB.c.units.map(u => `<h2 class="part">หน่วยที่ ${u.no} ${esc(u.title)}</h2>${Object.keys(ES).filter(id => ES[id].u === u.k).map(essayHtml).join('')}`).join('')}`;
+  app.innerHTML = `<h1 tabindex="-1">ฝึกข้อเขียนวินิจฉัย</h1><p class="mute">ร่างคำตอบเองก่อน แล้วค่อยเปิดเฉลย สิ่งที่พิมพ์เก็บไว้ในเครื่องนี้เท่านั้น</p><section class="box"><h2>แบ่งคะแนนอย่างไร</h2><p>อาจารย์ในคลิป 40101 หน่วยที่ 15 บอกว่า ข้อเขียนระดับปริญญาตรีส่วนใหญ่ข้อละ 20 คะแนน</p><ul><li>ตัวบทกฎหมาย ราว 8–10 คะแนน</li><li>ปรับข้อเท็จจริงเข้ากับกฎหมาย ราว 8–10 คะแนน</li><li>ธงคำตอบ ราว 2 คะแนน</li></ul><p>ธงผิดก็ยังได้คะแนนส่วนอื่น จึงควรเขียนให้ครบทุกส่วน</p></section>${SUB.c.units.map(u => `<h2 class="part">หน่วยที่ ${u.no} ${esc(u.title)}</h2>${Object.keys(ES).filter(id => ES[id].u === u.k).map(essayHtml).join('')}`).join('')}`;
   wireEssay();
 }
 
@@ -247,7 +309,7 @@ function opts(q, c, show) {
     else if (i === c) k = 'pick';
     return `<button class="opt ${k}" data-c="${i}" aria-pressed="${i === c}" ${show ? 'disabled' : ''}><b>${L[i]}</b><span>${esc(t)}${n ? `<em>${n}</em>` : ''}</span></button>`; }).join('')}</div>`;
 }
-const why = q => `<div class="box why"><p><b>เฉลย ${keyText(q)}</b> ${esc(q.why)}</p>${q.warn ? `<p><b>ข้อควรระวัง</b> ${esc(q.warn)}</p>` : ''}${q.pg ? `<p class="mute">อ่านในเล่ม หน้า ${esc(q.pg)}</p>` : ''}</div>`;
+const why = q => `<div class="box why"><p><b>เฉลย ${keyText(q)}</b></p><div>${fmt(q.why)}</div>${q.warn ? `<p><b>ข้อควรระวัง</b><br>${brk(q.warn)}</p>` : ''}${q.pg ? `<p class="mute">อ่านในเล่ม หน้า ${esc(q.pg)}</p>` : ''}</div>`;
 
 function quiz() {
   const z = S.quiz; if (!z) return home();
