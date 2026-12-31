@@ -12,7 +12,7 @@ const chk = 'วันและเวลาจากตารางสอบร�
 for (const [name, h, m] of [['18', 18, 0], ['1930', 19, 30], ['21', 21, 0]]) {
   const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//law40101//plan//TH', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:แผนติวสอบ มสธ.', 'X-WR-TIMEZONE:Asia/Bangkok'];
   window.PLAN.forEach((p, i) => {
-    if (p.k === 'exam') return;
+    if (!i || p.k === 'exam') return;
     if (p.k === 'rest') return L.push(...ev('d' + i, i, 9, 0, 30, p.t, p.n, ['PT0M']));
     const min = p.do.reduce((s, d) => s + d[1], 0);
     L.push(...ev('d' + i, i, h, m, min, 'ติวสอบ: ' + p.t, p.do.map((d, j) => `${j + 1}. ${d[0]}${topic(d[2])}${d[1] ? ` (${d[1]} นาที)` : ''}`).join('\n'), ['PT0M']));

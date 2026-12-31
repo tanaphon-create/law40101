@@ -322,7 +322,7 @@ function exam3() {
   app.innerHTML = `<h1 tabindex="-1">ลองข้อเขียน 3 ข้อ</h1><p>สุ่มจากหน่วยเน้นของภาค 1/2569 ให้เวลาข้อละ 30 นาที เขียนให้ครบก่อนเปิดแนวคำตอบ</p><p class="mute">สิ่งที่พิมพ์เก็บไว้ในเครื่องนี้เท่านั้น ถ้าเคยร่างข้อนี้ไว้ จะเห็นข้อความเดิม</p>${l.map(id => essayHtml(id, 1)).join('')}<div class="grid"><button class="primary" data-exam>สุ่มชุดใหม่</button><button data-go="civil-write">ทวนวิธีเขียนตอบ</button></div>`;
   wireEssay();
 }
-// ตารางสอบรายวิชา ภาค 1/2569 (สำนักทะเบียนฯ มสธ.): 6–7 ก.พ. 2570; แผนวันที่ 1 = 31 ธ.ค. 2569
+// ตารางสอบรายวิชา ภาค 1/2569 (สำนักทะเบียนฯ มสธ.): 6–7 ก.พ. 2570; ลำดับ 1 ใน PLAN = 1 ม.ค. 2570 วันแรก
 const EXAM = [['41214', 'เสาร์ 6 ก.พ. 2570', '09.00–12.00 น.'], ['40101', 'อาทิตย์ 7 ก.พ. 2570', '09.00–12.00 น.'], ['ไทยศึกษา', 'อาทิตย์ 7 ก.พ. 2570', '13.30–16.30 น.']];
 const examBox = () => `<section class="box"><h2>วันสอบ</h2><ul>${EXAM.map(([a, b, c]) => `<li><b>${a}</b> ${b} เวลา ${c}</li>`).join('')}</ul><p class="mute">จากตารางสอบรายวิชาของ มสธ. สำหรับแผน ก1 (41214 และไทยศึกษา รวมแผน ก2) ดูเมื่อ 30 ธ.ค. 2569 ส่วนคู่มือลงทะเบียนระบุ 30–31 ม.ค. ให้เช็กวันและสนามสอบของตัวเองใน<a href="https://www.stou.ac.th/examination/home.aspx" target="_blank" rel="noopener">ระบบตรวจสอบสนามสอบ</a>อีกครั้ง</p></section>`;
 const DAY0 = new Date(2026, 11, 31), PLAN = window.PLAN;
@@ -357,10 +357,10 @@ const remind = () => `<section class="box"><h2>ตั้งแจ้งเตื
 function planPage() {
   const n = today(), late = lateDays();
   where.textContent = 'ตารางรายวัน';
-  app.innerHTML = `<h1 tabindex="-1">ตารางรายวันจนถึงวันสอบ</h1><p>31 ธ.ค. 2569 – 7 ก.พ. 2570 มีวันหยุด ${PLAN.filter(p => p.k === 'rest').length} วัน แตะวันเพื่อดูว่าต้องทำอะไร</p>
+  app.innerHTML = `<h1 tabindex="-1">ตารางรายวันจนถึงวันสอบ</h1><p>1 ม.ค. – 7 ก.พ. 2570 มีวันหยุด ${PLAN.filter((p, i) => i && p.k === 'rest').length} วัน แตะวันเพื่อดูว่าต้องทำอะไร</p>
   ${late.length ? `<p><b>ค้างอยู่ ${late.length} วัน</b> วันที่ค้างนานสุดคือ <a href="#plan-${late[0]}">${dayName(late[0])}</a> ใช้วันหยุดเก็บได้ ถ้าไม่ทันให้ทำ 41214 ก่อน เพราะมีข้อเขียน</p>` : ''}
   ${remind()}
-  ${[['ปีใหม่ และ 41214 คู่กับ 40101', 0, 10], ['41214 คู่กับ 40101 จนครบ', 10, 17], ['ไทยศึกษา และฝึกข้อเขียน', 17, 24], ['ไทยศึกษาที่เหลือ และสอบจำลองรอบแรก', 24, 31], ['ทวนรอบสุดท้าย และสอบจริง', 31, 39]].map(([h, a, b]) => `<h2 class="part">${dayName(a).split(' ').slice(1).join(' ')} – ${dayName(b - 1).split(' ').slice(1).join(' ')}<br>${h}</h2>${PLAN.slice(a, b).map((x, i) => dayRow(a + i)).join('')}`).join('')}
+  ${[['41214 คู่กับ 40101 เริ่มจากหน่วยเน้น', 1, 10], ['41214 คู่กับ 40101 จนครบ', 10, 17], ['ไทยศึกษา และฝึกข้อเขียน', 17, 24], ['ไทยศึกษาที่เหลือ และสอบจำลองรอบแรก', 24, 31], ['ทวนรอบสุดท้าย และสอบจริง', 31, 39]].map(([h, a, b]) => `<h2 class="part">${dayName(a).split(' ').slice(1).join(' ')} – ${dayName(b - 1).split(' ').slice(1).join(' ')}<br>${h}</h2>${PLAN.slice(a, b).map((x, i) => dayRow(a + i)).join('')}`).join('')}
   <h2>ข้อที่น่าออกเลือกจากอะไร</h2><ul><li>40101 และ 41214 หน่วยละ 15 ข้อ คือก่อนเรียนและหลังเรียน 8 ข้อ โดยเอาข้อที่ถามซ้ำก่อน ตามผลลัพธ์การเรียนรู้ 4 ข้อ และเรื่องจากคลิปอาจารย์ 3 ข้อ</li><li>ถ้ามีเวลา ทำก่อนเรียนและหลังเรียนให้ครบ 20 ข้อในหน้าแบบทดสอบของหน่วย</li><li>ไทยศึกษา มาจากเรื่องที่อาจารย์เน้นในคลิปติว</li><li>ข้อเขียน เลือกจากหน่วยเน้นของ มสธ. และหัวข้อในแนวข้อสอบ 33 ข้อของไฟล์การบ้าน</li></ul><p class="mute">ไม่ใช่ข้อสอบจริง และไม่ได้รับประกันว่าจะออก</p>
   ${examBox()}`;
   wirePlan();
@@ -382,7 +382,7 @@ function home() {
   app.innerHTML = `<nav class="tabs" style="margin:0 0 18px" aria-label="เลือกวิชา">${Object.keys(SUB).map(s => `<button data-go="${SUB[s].home}" aria-pressed="${s === S.sub}">${SUB[s].code}<br><small>${SUB[s].short}</small></button>`).join('')}</nav>
   <h1 tabindex="-1">${sub().name}</h1>
   <p class="mute">${days > 0 ? `เหลืออีก ${days} วัน ถึงวันสอบวันแรก` : 'ขอให้สอบผ่านฉลุย'}</p>
-  ${today() < 0 ? `<h2>เริ่มพรุ่งนี้</h2>${dayCard(0)}` : PLAN[today()] ? `<h2>วันนี้ต้องทำ</h2>${lateDays().length ? `<p><b>ค้างอยู่ ${lateDays().length} วัน</b> ดูวันที่ค้างได้ในตารางรายวัน</p>` : ''}${dayCard(today())}${PLAN[today() + 1] ? `<p class="mute">พรุ่งนี้: ${PLAN[today() + 1].t}</p>` : ''}` : ''}${today() < 39 ? '<div class="grid"><button data-go="plan">ตารางรายวันและแจ้งเตือน<small>31 ธ.ค. – 7 ก.พ. ครบทั้ง 3 วิชา</small></button></div>' : ''}
+  ${today() < 1 ? `<h2>เริ่มพรุ่งนี้</h2>${dayCard(1)}` : PLAN[today()] ? `<h2>วันนี้ต้องทำ</h2>${lateDays().length ? `<p><b>ค้างอยู่ ${lateDays().length} วัน</b> ดูวันที่ค้างได้ในตารางรายวัน</p>` : ''}${dayCard(today())}${PLAN[today() + 1] ? `<p class="mute">พรุ่งนี้: ${PLAN[today() + 1].t}</p>` : ''}` : ''}${today() < 39 ? '<div class="grid"><button data-go="plan">ตารางรายวันและแจ้งเตือน<small>1 ม.ค. – 7 ก.พ. ครบทั้ง 3 วิชา</small></button></div>' : ''}
   ${today() < 39 ? examBox() : ''}
   ${z && !z.end && Q[z.ids[0]].sub === S.sub ? `<div class="grid"><button class="primary" data-go="quiz">ทำต่อ: ${esc(z.title)}<small>ถึงข้อ ${z.i + 1} จาก ${z.ids.length}</small></button></div>` : ''}
   <section class="box"><h2>เวลาน้อย อ่านตามนี้</h2><ol>
