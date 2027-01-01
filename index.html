@@ -343,7 +343,7 @@ const DAY0 = new Date(2026, 11, 31), PLAN = window.PLAN;
 const today = () => { const d = new Date(); return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - DAY0) / 864e5); };
 const dayName = i => new Date(2026, 11, 31 + i).toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' });
 const did = i => !!(S.pd || {})[i];
-const KIND = { study: 'เรียน', mock: 'สอบจำลอง', rev: 'ทวน', rest: 'หยุด', exam: 'สอบจริง' };
+const KIND = { start: 'เริ่ม', study: 'เรียน', mock: 'สอบจำลอง', rev: 'ทวน', rest: 'หยุด', exam: 'สอบจริง' };
 // ข้อที่น่าออก 15 ข้อ: ก่อน-หลังเรียน 8 (ข้อที่ถามซ้ำมาก่อน) + ตามผลลัพธ์ 4 (กระจายทั้งหน่วย) + จากคลิป 3; ไทยศึกษาใช้เฉพาะเรื่องที่อาจารย์ติว (clip) ทุกข้อ
 function hot(k) {
   if (k[0] === 't') return ids(k, 'clip');
@@ -362,10 +362,10 @@ const job = ([t, m, a, n]) => {
   const x = `${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}`;
   return !a ? `<p>${x}</p>` : k === 'url' ? `<p><a href="${v}" target="_blank" rel="noopener">${esc(t)}</a></p>` : `<button data-job="${a}">${x}</button>`;
 };
-const dayBody = i => { const p = PLAN[i], m = p.do.reduce((s, d) => s + d[1], 0); return `${p.n ? `<p>${p.n}</p>` : ''}${m && p.k !== 'exam' ? `<p class="mute">รวมราว ${m >= 60 ? Math.floor(m / 60) + ' ชั่วโมง ' : ''}${m % 60 ? m % 60 + ' นาที' : ''}</p>` : ''}<div class="jobs">${p.do.map(job).join('')}</div>${p.k === 'rest' ? '' : `<label><input type="checkbox" data-day="${i}" ${did(i) ? 'checked' : ''}>ทำแล้ว</label>`}`; };
+const dayBody = i => { const p = PLAN[i], m = p.do.reduce((s, d) => s + d[1], 0); return `${p.n ? `<p>${p.n}</p>` : ''}${m && p.k !== 'exam' ? `<p class="mute">รวมราว ${m >= 60 ? Math.floor(m / 60) + ' ชั่วโมง ' : ''}${m % 60 ? m % 60 + ' นาที' : ''}</p>` : ''}<div class="jobs">${p.do.map(job).join('')}</div>${['rest', 'start'].includes(p.k) ? '' : `<label><input type="checkbox" data-day="${i}" ${did(i) ? 'checked' : ''}>ทำแล้ว</label>`}`; };
 const dayCard = i => `<section class="box day"><h2>${dayName(i)} <span class="tag ${PLAN[i].k}">${KIND[PLAN[i].k]}</span></h2><p><b>${PLAN[i].t}</b></p>${dayBody(i)}</section>`;
 const dayRow = i => `<details class="day" id="d${i}" ${i === today() ? 'open' : ''}><summary><span>${dayName(i)}${i === today() ? '<br>วันนี้' : ''}</span><span>${PLAN[i].t}<br><span class="tag ${PLAN[i].k}">${KIND[PLAN[i].k]}</span><span class="tag done" ${did(i) ? '' : 'hidden'}>ทำแล้ว</span></span></summary>${dayBody(i)}</details>`;
-const lateDays = () => today() > 35 ? [] : PLAN.map((x, i) => i).filter(i => i < today() && !['rest', 'exam'].includes(PLAN[i].k) && !did(i));
+const lateDays = () => today() > 35 ? [] : PLAN.map((x, i) => i).filter(i => i < today() && !['rest', 'start', 'exam'].includes(PLAN[i].k) && !did(i));
 const wirePlan = () => app.querySelectorAll('[data-day]').forEach(c => c.onchange = () => { S.pd = Object.assign({}, S.pd, { [c.dataset.day]: c.checked }); save(); const d = c.closest('details'); if (d) d.querySelector('.done').hidden = !c.checked; });
 const remind = () => `<section class="box"><h2>ตั้งแจ้งเตือนในมือถือ</h2><p>เลือกเวลาที่จะเริ่มอ่าน แล้วกดเพิ่มลงปฏิทิน จะเตือนทุกวันว่าต้องทำอะไร พร้อมเตือนวันสอบล่วงหน้า 1 วัน</p><div class="grid"><a class="btn" href="plan-18.ics">เตือน 18.00 น.</a><a class="btn" href="plan-1930.ics">เตือน 19.30 น.</a><a class="btn" href="plan-21.ics">เตือน 21.00 น.</a></div><p class="mute">เลือกแค่เวลาเดียว ถ้าใช้ iPhone ให้เปิดหน้านี้ใน Safari ส่วน Google Calendar ต้องนำเข้าไฟล์จากคอม ที่การตั้งค่า &gt; นำเข้าและส่งออก</p></section>`;
 function planPage() {
@@ -374,7 +374,7 @@ function planPage() {
   app.innerHTML = `<h1 tabindex="-1">ตารางรายวันจนถึงวันสอบ</h1><p>1 ม.ค. – 7 ก.พ. 2570 มีวันหยุด ${PLAN.filter((p, i) => i && p.k === 'rest').length} วัน แตะวันเพื่อดูว่าต้องทำอะไร</p>
   ${late.length ? `<p><b>ค้างอยู่ ${late.length} วัน</b> วันที่ค้างนานสุดคือ <a href="#plan-${late[0]}">${dayName(late[0])}</a> ใช้วันหยุดเก็บได้ ถ้าไม่ทันให้ทำ 41214 ก่อน เพราะมีข้อเขียน</p>` : ''}
   ${remind()}
-  ${[['41214 คู่กับ 40101 เริ่มจากหน่วยเน้น', 1, 10], ['41214 คู่กับ 40101 จนครบ', 10, 17], ['ไทยศึกษา และฝึกข้อเขียน', 17, 24], ['ไทยศึกษาที่เหลือ และสอบจำลองรอบแรก', 24, 31], ['ทวนรอบสุดท้าย และสอบจริง', 31, 39]].map(([h, a, b]) => `<h2 class="part">${dayName(a).split(' ').slice(1).join(' ')} – ${dayName(b - 1).split(' ').slice(1).join(' ')}<br>${h}</h2>${PLAN.slice(a, b).map((x, i) => dayRow(a + i)).join('')}`).join('')}
+  ${[['41214 คู่กับ 40101 เริ่มจากหน่วยเน้น', 1, 11], ['41214 คู่กับ 40101 จนครบ', 11, 17], ['ไทยศึกษา และฝึกข้อเขียน', 17, 24], ['ไทยศึกษาที่เหลือ และสอบจำลองรอบแรก', 24, 31], ['ทวนรอบสุดท้าย และสอบจริง', 31, 39]].map(([h, a, b]) => `<h2 class="part">${dayName(a).split(' ').slice(1).join(' ')} – ${dayName(b - 1).split(' ').slice(1).join(' ')}<br>${h}</h2>${PLAN.slice(a, b).map((x, i) => dayRow(a + i)).join('')}`).join('')}
   <h2>ข้อที่น่าออกเลือกจากอะไร</h2><ul><li>40101 และ 41214 หน่วยละ 15 ข้อ คือก่อนเรียนและหลังเรียน 8 ข้อ โดยเอาข้อที่ถามซ้ำก่อน ตามผลลัพธ์การเรียนรู้ 4 ข้อ และเรื่องจากคลิปอาจารย์ 3 ข้อ</li><li>ถ้ามีเวลา ทำก่อนเรียนและหลังเรียนให้ครบ 20 ข้อในหน้าแบบทดสอบของหน่วย</li><li>ไทยศึกษา ใช้เฉพาะเรื่องที่อาจารย์เน้นในคลิปติว หน่วยละ 10–13 ข้อ สอบจำลองก็ใช้ชุดเดียวกัน</li><li>ข้อเขียน เลือกจากหน่วยเน้นของ มสธ. และหัวข้อในแนวข้อสอบ 33 ข้อของไฟล์การบ้าน</li></ul><p class="mute">ไม่ใช่ข้อสอบจริง และไม่ได้รับประกันว่าจะออก</p>
   ${examBox()}`;
   wirePlan();
