@@ -1,5 +1,5 @@
 // สร้าง data/law.js เฉพาะมาตราที่เว็บพูดถึง: node make_law.js <all.json> [pages.json] [--audit]
-const fs = require('fs'); global.window = {};
+const fs = require('fs'), fix = require('./law_fix.js'); global.window = {};
 const F = fs.readdirSync('data').filter(f => f.endsWith('.js') && f !== 'law.js'), first = f => /^[uct]\d/.test(f);
 for (const f of [...F.filter(first), ...F.filter(f => !first(f))]) eval(fs.readFileSync('data/' + f, 'utf8'));
 const A = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), PG = JSON.parse(fs.readFileSync(process.argv[3], 'utf8')), FROM = { c: 'ccc', p: 'pc', r: 'crpc', w: 'cpc', k: 'con' };
@@ -16,7 +16,7 @@ window.UNITS.forEach(u => walk(u, String(u.no), '')); window.CIVIL.forEach(u => 
 for (const n of ['KEYS', 'EASY']) for (const k in window[n] || {}) walk(window[n][k], k, n);
 for (const n of ['GUIDE', 'WRITE']) walk(window[n], 'c', n);
 const out = {}; let n = 0;
-for (const l in need) { out[l] = {}; for (const s of Object.keys(A[FROM[l] || l])) if (need[l].has(s)) { out[l][s] = A[FROM[l] || l][s]; n++; } }
+for (const l in need) { out[l] = {}; for (const s of Object.keys(A[FROM[l] || l])) if (need[l].has(s)) { out[l][s] = fix(l + ' ' + s, A[FROM[l] || l][s]); n++; } }
 const pg = {}; for (const s in PG) if (out.c[s]) { const m = {}; for (const [u, p] of PG[s]) (m[u] ??= new Set()).add(p); pg[s] = Object.entries(m).map(([u, p]) => `หน่วยที่ ${u} หน้า ${[...p].sort((a, b) => a - b).slice(0, 4).join(', ')}`).join(' · '); }
 fs.writeFileSync('data/law.js', '// ตัวบทจากฐานข้อมูลสำนักงานคณะกรรมการกฤษฎีกา ฉบับปรับปรุงล่าสุด ณ 31 ธ.ค. 2569 สร้างด้วย make_law.js\nwindow.LAW = ' + JSON.stringify(out).replace(/"(\d+(?:\/\d+)?)":\[/g, '\n"$1":[') + ';\nwindow.LAWPG = ' + JSON.stringify(pg) + ';\n');
 console.log(n, Object.entries(out).map(([l, o]) => l + ':' + Object.keys(o).length).join(' '), 'pages', Object.keys(pg).length, fs.statSync('data/law.js').size);
