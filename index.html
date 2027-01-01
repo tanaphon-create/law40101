@@ -104,7 +104,9 @@ textarea{width:100%;min-height:9rem;font:400 1rem/1.7 var(--body);color:inherit;
 .day input{width:22px;height:22px;accent-color:var(--main)}
 details.day{padding-bottom:2px}
 .sec{cursor:pointer;white-space:nowrap;text-decoration:underline dotted var(--main) 2px;text-underline-offset:4px}
-.sec:hover{color:var(--main)}
+.sec:hover,.term:hover{color:var(--main)}
+.term{cursor:pointer;text-decoration:underline dashed var(--mute) 1px;text-underline-offset:4px}
+#find{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:6px 0 4px}
 .law{border-left:3px solid var(--main);padding:0 0 0 14px;margin:14px 0}
 .law h4{font:600 1rem/1.5 var(--head);color:var(--main);margin:0 0 .2rem}
 .law p,details .law p{margin:0 0 .5rem;padding-left:0}
@@ -202,6 +204,7 @@ details.day p{padding-left:0}
 <script src="data/lawref.js"></script>
 <script src="data/lawez.js"></script>
 <script src="data/law.js"></script>
+<script src="data/term.js"></script>
 <script>
 {
 const SUB = {
@@ -405,6 +408,7 @@ function home() {
   <li>ทำชุดตามผลลัพธ์และข้อเก็ง แล้วกลับมาทวนเฉพาะข้อที่ผิด</li></ol></section>`}
   ${eAll.length ? `<div class="grid"><button class="primary" data-go="civil-essay">ฝึกข้อเขียนวินิจฉัย ${eAll.length} ข้อ<small>ทำได้แล้ว ${eOk} ข้อ</small></button></div>` : ''}
   <div class="grid"><button ${civil ? '' : 'class="primary" '}data-go="${GO[S.sub]}">เก็งข้อสอบ ${sub().code}<small>รูปแบบข้อสอบ และเรื่องที่ควรอ่านก่อน</small></button>${civil ? '<button data-go="civil-write">สอนเขียนตอบ<small>6 ขั้น พร้อมตัวอย่างทำให้ดู</small></button>' : ''}</div>
+  ${thai ? '' : `<div class="grid"><button data-go="words">ศัพท์กฎหมาย ${TERM.length} คำ<small>อธิบายง่าย ๆ พร้อมตัวอย่าง เช่น ลาภมิควรได้</small></button></div>`}
   <h2>เลือกหน่วย</h2>
   ${U.map(u => { const t = stat(ids(u.k)); return `<button class="unit" data-go="u${u.k}"><b>${u.no}</b><span><strong>${esc(u.title)}</strong><small>${esc(u.gist)}</small></span><span>${t.done ? `ถูก ${t.ok}/${t.done}` : 'ยังไม่ทำ'}</span></button>`; }).join('')}
   <h2>สอบรวมทุกหน่วย</h2>
@@ -503,6 +507,7 @@ function render() {
   else if (/^plan(-\d+)?$/.test(h)) { planPage(); const d = document.getElementById('d' + h.slice(5)); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'center' })); } }
   else if (ES[h]) { use(ES[h].sub); oneEssay(h); }
   else if (/^key-[act]$/.test(h)) keys(h[4]);
+  else if (h === 'words') words();
   else if (h === 'civil-essay') { use('c'); essays(); }
   else if (h === 'civil-write') { use('c'); write(); }
   else if (h === 'civil-exam') { use('c'); exam3(); }
@@ -527,6 +532,30 @@ app.addEventListener('click', e => {
   else if ('exam' in b.dataset) exam3new();
   else if ('wrong' in b.dataset) start(mix(wrong()), 'ทวนข้อที่ผิด');
 });
+// ศัพท์กฎหมาย: แตะคำที่ขีดเส้นประ (คำแรกของแต่ละช่วง) หรือเปิดหน้ารวมศัพท์
+const TERM = (window.TERM || []).flatMap(g => g[1]), TM = new Map(TERM.flatMap((t, i) => t[0].map(w => [w, i])));
+const TRX = new RegExp([...TM.keys()].sort((a, b) => b.length - a.length).join('|'), 'g');
+const termHtml = (t, tap) => `<section class="law"><h4>${t[0][0]}</h4><div class="ez"><p><b>คือ</b> ${lawTxt(t[1])}</p><p><b>ตัวอย่าง</b> ${lawTxt(t[2])}</p>${t[3] ? `<p><b>ระวัง</b> ${lawTxt(t[3])}</p>` : ''}</div>${t[4].length ? `<p class="mute">ดู ${t[4].map(([l, n], i) => { const s = `${i ? '' : LN[l][0] + ' '}ม.${n}`; return tap && LAW[l] && LAW[l][n] ? `<span class="sec" role="button" tabindex="0" aria-haspopup="dialog" data-sec="${l} ${n}">${s}</span>` : s; }).join(', ')}</p>` : ''}</section>`;
+function words() {
+  where.textContent = 'ศัพท์กฎหมาย';
+  app.innerHTML = `<h1 tabindex="-1">ศัพท์กฎหมาย ${TERM.length} คำ</h1><p>ความหมายแบบง่าย ๆ พร้อมตัวอย่าง คำที่มีขีดเส้นประในหน้าสรุปและเฉลยก็แตะอ่านได้</p><label for="find">ค้นหาคำ</label><input id="find" type="search" autocomplete="off" placeholder="เช่น ลาภมิควรได้"><p class="mute" id="none" role="status"></p><div class="words" data-k="c">${window.TERM.map(g => `<div class="wg"><h2>${g[0]}</h2>${g[1].map(t => termHtml(t, 1)).join('')}</div>`).join('')}</div><p class="mute">ความหมายเขียนขึ้นเพื่อช่วยอ่าน เวลาตอบข้อสอบให้ใช้ถ้อยคำตามตัวบท</p>`;
+  document.getElementById('find').oninput = e => { const q = e.target.value.replace(/\s/g, ''); let n = 0; for (const g of app.querySelectorAll('.wg')) { let k = 0; for (const s of g.querySelectorAll('.law')) { s.hidden = !s.textContent.replace(/\s/g, '').includes(q); if (!s.hidden) k++; } g.hidden = !k; n += k; } document.getElementById('none').textContent = n ? (q ? `พบ ${n} คำ` : '') : 'ไม่พบคำนี้ ลองพิมพ์สั้นลง'; };
+}
+function linkTerms() {
+  if (S.sub === 't' || !TERM.length) return;
+  const w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT), L = [], seen = new Map();
+  for (let n; (n = w.nextNode());) if (!n.parentElement.closest(SKIP + ',h1,h2,h3,nav,label,.term,.words')) L.push(n);
+  for (let n of L) {
+    const z = n.parentElement.closest('details,section') || app, s = seen.get(z) || seen.set(z, new Set([...z.querySelectorAll('.term')].map(e => +e.dataset.term))).get(z);
+    for (const m of [...n.data.matchAll(TRX)].reverse()) {
+      const i = TM.get(m[0]); if (s.has(i)) continue;
+      if ([...n.data.matchAll(TRX)].find(x => TM.get(x[0]) === i).index !== m.index) continue;
+      s.add(i);
+      const x = document.createRange(), c = document.createElement('span');
+      x.setStart(n, m.index); x.setEnd(n, m.index + m[0].length); c.className = 'term'; c.tabIndex = 0; c.setAttribute('role', 'button'); c.dataset.term = i; c.setAttribute('aria-haspopup', 'dialog'); x.surroundContents(c);
+    }
+  }
+}
 const dlg = document.getElementById('law'), lb = document.getElementById('lawbody');
 const SKIP = 'button,summary,a,textarea,.law,.q,.opts,.day,.sec', BLK = 'li,p,td,th,h1,h2,h3,h4,.ans,div';
 function link() {
@@ -545,10 +574,13 @@ function link() {
     }
   }
 }
-const mo = new MutationObserver(() => { mo.disconnect(); link(); mo.takeRecords(); mo.observe(app, { childList: true }); });
-app.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-sec]')) { e.preventDefault(); e.target.click(); } });
+const mo = new MutationObserver(() => { mo.disconnect(); link(); linkTerms(); mo.takeRecords(); mo.observe(app, { childList: true }); });
+app.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-sec],[data-term]')) { e.preventDefault(); e.target.click(); } });
 app.addEventListener('click', e => {
+  const d = e.target.closest('[data-term]');
+  if (d) { const t = TERM[d.dataset.term], on = t[4].filter(([l, n]) => LAW[l] && LAW[l][n]); dlg.setAttribute('aria-label', 'ศัพท์กฎหมาย'); lb.innerHTML = termHtml(t) + lawBox(on); dlg.showModal(); lb.scrollTop = 0; lb.focus(); return; }
   const b = e.target.closest('[data-sec]'); if (!b) return;
+  dlg.setAttribute('aria-label', 'ตัวบทเต็ม');
   const l = b.dataset.sec.split(';').map(s => s.split(' '));
   lb.innerHTML = l.map(lawHtml).join('') + `<p class="mute">${[...new Set(l.map(x => LN[x[0]][1]))].join(' · ')}<br>คำอธิบายง่าย ๆ เขียนขึ้นเพื่อช่วยอ่าน เวลาตอบข้อสอบให้อ้างตัวบท · ตัวบทจากฐานข้อมูลสำนักงานคณะกรรมการกฤษฎีกา ณ 31 ธ.ค. 2569</p>`;
   dlg.showModal(); lb.scrollTop = 0; lb.focus();
