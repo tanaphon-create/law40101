@@ -109,6 +109,8 @@ details.day{padding-bottom:2px}
 .law h4{font:600 1rem/1.5 var(--head);color:var(--main);margin:0 0 .2rem}
 .law p,details .law p{margin:0 0 .5rem;padding-left:0}
 .law .no{padding-left:1.4em}
+.law .ez{background:var(--soft,rgba(127,127,127,.1));border-radius:8px;padding:10px 12px;margin:.3rem 0 .8rem}
+.law .ez p:last-child{margin:0}
 .laws summary{font-size:1rem}
 dialog{width:min(640px,calc(100% - 24px));max-height:82dvh;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
@@ -195,6 +197,7 @@ details.day p{padding-left:0}
 <script src="data/more.js"></script>
 <script src="data/plan.js"></script>
 <script src="data/lawref.js"></script>
+<script src="data/lawez.js"></script>
 <script src="data/law.js"></script>
 <script>
 {
@@ -268,7 +271,8 @@ const LAW = window.LAW || {}, LAWPG = window.LAWPG || {}, LN = window.LAWNAME;
 const secs = r => { if (!r.law || !LAW[r.law]) return []; const K = Object.keys(LAW[r.law]).sort((a, b) => { const [x, y = 0] = a.split('/'), [z, w = 0] = b.split('/'); return x - z || y - w; }), i = K.indexOf(r.a), j = r.b ? K.indexOf(r.b) : i; return i < 0 || j < i ? [] : K.slice(i, j + 1).map(n => [r.law, n]); };
 const find = (k, ...t) => { const o = new Map(); for (const s of t.flat()) for (const r of window.lawRefs(plain(String(s || '')), k)) for (const x of secs(r)) o.set(x.join(' '), x); return [...o.values()]; };
 const LAWNOTE = { 'c 43': 'เล่มยังใช้คำว่า "สามีและภริยา" ตัวบทปัจจุบันแก้เป็น "คู่สมรส" แล้ว', 'c 1448': 'แบบฝึกและคลิปบางแห่งยังใช้อายุ 17 ปีตามกฎหมายเดิม' };
-const lawHtml = ([l, n]) => `<section class="law"><h4>${LN[l][0]} มาตรา ${n}</h4>${LAW[l][n].map(p => `<p${/^\(/.test(p) ? ' class="no"' : ''}>${esc(p)}</p>`).join('')}${LAWNOTE[l + ' ' + n] ? `<p class="mute">${LAWNOTE[l + ' ' + n]}</p>` : ''}${l === 'c' && LAWPG[n] ? `<p class="mute">เล่ม 41214 ยกมาตรานี้ไว้ที่ไฟล์${LAWPG[n]}</p>` : ''}</section>`;
+const ezHtml = k => { const e = (window.LAWEZ || {})[k]; return e ? `<div class="ez"><p><b>อธิบายง่ายๆ</b> ${esc(e[0])}</p><p><b>ตัวอย่าง</b> ${esc(e[1])}</p>${e[2] ? `<p><b>ระวัง</b> ${esc(e[2])}</p>` : ''}</div><p class="mute">ตัวบทเต็ม</p>` : ''; };
+const lawHtml = ([l, n]) => `<section class="law"><h4>${LN[l][0]} มาตรา ${n}</h4>${ezHtml(l + ' ' + n)}${LAW[l][n].map(p => `<p${/^\(/.test(p) ? ' class="no"' : ''}>${esc(p)}</p>`).join('')}${LAWNOTE[l + ' ' + n] ? `<p class="mute">${LAWNOTE[l + ' ' + n]}</p>` : ''}${l === 'c' && LAWPG[n] ? `<p class="mute">เล่ม 41214 ยกมาตรานี้ไว้ที่ไฟล์${LAWPG[n]}</p>` : ''}</section>`;
 const lawBox = (list, open) => list.length ? `<details class="laws"${open ? ' open' : ''}><summary>ตัวบทเต็ม ${list.length > 4 ? `${list.length} มาตรา` : list.map(([l, n]) => `${LN[l][0]} ม.${n}`).join(', ')}</summary>${list.map(lawHtml).join('')}</details>` : '';
 const secsOf = u => { const t = []; const w = o => { if (typeof o === 'string') t.push(o); else if (o && typeof o === 'object') Object.values(o).forEach(w); }; [u.goals, u.out, u.sum, u.traps, (window.KEYS || {})[u.k], (window.EASY || {})[u.k]].forEach(w); const o = Object.keys(LN); return find(u.k, t).sort((a, b) => o.indexOf(a[0]) - o.indexOf(b[0]) || a[1].split('/')[0] - b[1].split('/')[0] || (a[1].split('/')[1] || 0) - (b[1].split('/')[1] || 0)); };
 const right = (q, c) => c === q.a || q.alt.includes(c);
@@ -401,7 +405,7 @@ function home() {
   <div class="grid"><button data-mock="2">สอบจำลอง ${2 * U.length} ข้อ<small>หน่วยละ 2 ข้อ</small></button><button data-mock="4">สอบจำลอง ${4 * U.length} ข้อ<small>หน่วยละ 4 ข้อ</small></button>${!civil ? `<button data-mock="8">สอบจำลอง ${8 * U.length} ข้อ<small>หน่วยละ 8 ข้อ เรียงตามหน่วย</small></button>` : ''}
   <button data-wrong ${w ? '' : 'disabled'}>ทวนข้อที่ผิด<small>${w ? `ค้างอยู่ ${w} ข้อ` : 'ยังไม่มีข้อผิดค้างอยู่'}</small></button></div>
   <h2>ที่มาของข้อสอบ</h2>
-  <p>${thai ? 'สรุปและข้อสอบวิชานี้ยึดเรื่องที่อาจารย์เน้นในคลิปติวเข้มไทยศึกษา ภาค 1/2569 เป็นหลัก ตารางติวและสอบจำลองใช้เฉพาะเรื่องที่อาจารย์ติว ส่วนชุดเสริม 19 ข้อเป็นเรื่องที่พบเพิ่มในแนวข้อสอบที่นักศึกษาเผยแพร่กัน ทุกหัวข้อและเฉลยทุกข้อมีเลขหน้าของเอกสารการสอน 10151 กำกับไว้ เช่น หน้า 3-12 คือหน่วยที่ 3 หน้า 12 ซึ่งตรงกับหน้า 12 ของไฟล์ PDF หน่วยที่ 3 ข้อสอบทุกข้อแต่งขึ้นใหม่ จึงไม่ใช่ข้อสอบจริง และเรื่องที่ไม่ได้อยู่ในนี้ก็ยังอาจออกสอบได้' : civil ? 'ข้อก่อนเรียนและหลังเรียนทั้ง 15 หน่วยคัดจากแบบฝึกปฏิบัติ 41214 คำตอบตรงตามเฉลยในแบบฝึก ยกเว้นข้อที่เฉลยน่าจะพิมพ์ผิด ซึ่งมีหมายเหตุกำกับไว้ ส่วนเหตุผลสั้นๆ เขียนขึ้นใหม่ ข้อชุดอื่นและข้อเขียนแต่งขึ้นใหม่จากเอกสารการสอน คลิปสอนของ มสธ. และประมวลกฎหมายแพ่งและพาณิชย์ จึงไม่ใช่ข้อสอบจริง ตัวบทในสรุปและเฉลยเป็นใจความย่อ แตะเลขมาตราเพื่ออ่านตัวบทเต็มได้' : 'ข้อก่อนเรียนและหลังเรียนทั้ง 15 หน่วยคัดจากแบบฝึกปฏิบัติ 40101 คำตอบตรงตามเฉลยในแบบฝึก ส่วนเหตุผลสั้นๆ เขียนขึ้นใหม่ ชุดจากคลิป แต่งขึ้นใหม่จากเรื่องที่อาจารย์เน้นในคลิปสอนของ มสธ. ส่วนชุดตามผลลัพธ์และข้อเก็งแต่งขึ้นใหม่จากเนื้อหาและแนวตอบกิจกรรมในเอกสารการสอน เพื่ออุดประเด็นที่แบบฝึกยังไม่ถาม จึงไม่ใช่ข้อสอบจริง'}</p>`;
+  <p>${thai ? 'สรุปและข้อสอบวิชานี้ยึดเรื่องที่อาจารย์เน้นในคลิปติวเข้มไทยศึกษา ภาค 1/2569 เป็นหลัก ตารางติวและสอบจำลองใช้เฉพาะเรื่องที่อาจารย์ติว ส่วนชุดเสริม 19 ข้อเป็นเรื่องที่พบเพิ่มในแนวข้อสอบที่นักศึกษาเผยแพร่กัน ทุกหัวข้อและเฉลยทุกข้อมีเลขหน้าของเอกสารการสอน 10151 กำกับไว้ เช่น หน้า 3-12 คือหน่วยที่ 3 หน้า 12 ซึ่งตรงกับหน้า 12 ของไฟล์ PDF หน่วยที่ 3 ข้อสอบทุกข้อแต่งขึ้นใหม่ จึงไม่ใช่ข้อสอบจริง และเรื่องที่ไม่ได้อยู่ในนี้ก็ยังอาจออกสอบได้' : civil ? 'ข้อก่อนเรียนและหลังเรียนทั้ง 15 หน่วยคัดจากแบบฝึกปฏิบัติ 41214 คำตอบตรงตามเฉลยในแบบฝึก ยกเว้นข้อที่เฉลยน่าจะพิมพ์ผิด ซึ่งมีหมายเหตุกำกับไว้ ส่วนเหตุผลสั้นๆ เขียนขึ้นใหม่ ข้อชุดอื่นและข้อเขียนแต่งขึ้นใหม่จากเอกสารการสอน คลิปสอนของ มสธ. และประมวลกฎหมายแพ่งและพาณิชย์ จึงไม่ใช่ข้อสอบจริง ตัวบทในสรุปและเฉลยเป็นใจความย่อ แตะเลขมาตราเพื่ออ่านคำอธิบายง่ายๆ และตัวบทเต็มได้' : 'ข้อก่อนเรียนและหลังเรียนทั้ง 15 หน่วยคัดจากแบบฝึกปฏิบัติ 40101 คำตอบตรงตามเฉลยในแบบฝึก ส่วนเหตุผลสั้นๆ เขียนขึ้นใหม่ ชุดจากคลิป แต่งขึ้นใหม่จากเรื่องที่อาจารย์เน้นในคลิปสอนของ มสธ. ส่วนชุดตามผลลัพธ์และข้อเก็งแต่งขึ้นใหม่จากเนื้อหาและแนวตอบกิจกรรมในเอกสารการสอน เพื่ออุดประเด็นที่แบบฝึกยังไม่ถาม จึงไม่ใช่ข้อสอบจริง'}</p>`;
   wirePlan();
 }
 
@@ -413,7 +417,7 @@ function unit(u, tab) {
   ${u.out.map(([a, b]) => `<details><summary>${esc(a)}</summary><div class="ans">${fmt(b)}</div></details>`).join('')}
   ${u.sum.map(b => (b.p ? `<h2 class="part">${esc(b.p)}</h2>` : '') + (u.sum[0].p ? `<h3 class="sub">${hl(b.h)}</h3>` : `<h2>${hl(b.h)}</h2>`) + (b.r ? `<p class="mute">อ่านในเล่ม หน้า ${esc(b.r)}</p>` : '') + (b.t ? tbl(b.t) : '') + (b.b ? `<ul>${b.b.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : '')).join('')}
   <h2>จุดหลอกที่ต้องระวัง</h2><ul>${u.traps.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>
-  ${(l => l.length ? `<h2>ตัวบทเต็มของหน่วยนี้</h2><p class="mute">แตะเลขมาตราที่ขีดเส้นใต้ในหน้านี้ก็อ่านได้เหมือนกัน</p>${lawBox(l)}` : '')(secsOf(u))}
+  ${(l => l.length ? `<h2>ตัวบทเต็มของหน่วยนี้</h2><p class="mute">แตะเลขมาตราที่ขีดเส้นใต้ในหน้านี้ก็อ่านได้เหมือนกัน ทุกมาตรามีคำอธิบายง่ายๆ กับตัวอย่างอยู่ก่อนตัวบท</p>${lawBox(l)}` : '')(secsOf(u))}
   <div class="grid"><button class="primary" data-go="u${u.k}-quiz">ไปทำแบบทดสอบ</button></div>`;
   const row = (s, name, note) => { const t = stat(ids(u.k, s)); return `<button data-set="${s || 'all'}">${name}<small>${note}<br>${t.done ? `ถูก ${t.ok} จากที่ทำ ${t.done} ข้อ` : 'ยังไม่ทำ'}</small></button>`; };
   const quiz = u.k[0] === 't' ? `<p class="mute">เฉลยทันทีทุกข้อ พร้อมเหตุผลสั้นๆ</p><div class="grid">${row('clip', `ตามที่อาจารย์ติว ${u.clip.length} ข้อ`, 'ทำชุดนี้ก่อน แต่งใหม่จากเรื่องที่อาจารย์เน้นในคลิปติว')}${u.pred.length ? row('pred', `ชุดเสริม ${u.pred.length} ข้อ`, 'นอกเรื่องที่อาจารย์ติว ทำเมื่อมีเวลาเหลือ') : ''}</div>` : `<p class="mute">เฉลยทันทีทุกข้อ พร้อมเหตุผลสั้นๆ</p><div class="grid">${u.pre.length ? row('pre', 'ก่อนเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ') + row('post', 'หลังเรียน 10 ข้อ', 'จากแบบฝึกปฏิบัติ') : ''}${u.goal.length ? row('goal', `ตามผลลัพธ์ ${u.goal.length} ข้อ`, 'แนวก่อนและหลังเรียน แต่งใหม่ให้ครบทุกผลลัพธ์') : ''}${u.pred.length ? row('pred', `ข้อเก็ง ${u.pred.length} ข้อ`, 'แต่งใหม่จากเนื้อหาในเล่ม') : ''}${u.clip ? row('clip', `จากคลิป ${u.clip.length} ข้อ`, 'แต่งใหม่จากเรื่องที่อาจารย์เน้นในคลิป มสธ.') : ''}${u.pre.length || u.pred.length ? row('', `ทำรวด ${ids(u.k).length} ข้อ`, 'ครบทุกชุดของหน่วยนี้') : ''}</div>`;
@@ -539,7 +543,7 @@ app.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') 
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-sec]'); if (!b) return;
   const l = b.dataset.sec.split(';').map(s => s.split(' '));
-  lb.innerHTML = l.map(lawHtml).join('') + `<p class="mute">${[...new Set(l.map(x => LN[x[0]][1]))].join(' · ')}<br>ตัวบทจากฐานข้อมูลสำนักงานคณะกรรมการกฤษฎีกา ณ 31 ธ.ค. 2569</p>`;
+  lb.innerHTML = l.map(lawHtml).join('') + `<p class="mute">${[...new Set(l.map(x => LN[x[0]][1]))].join(' · ')}<br>คำอธิบายง่ายๆ เขียนขึ้นเพื่อช่วยอ่าน เวลาตอบข้อสอบให้อ้างตัวบท · ตัวบทจากฐานข้อมูลสำนักงานคณะกรรมการกฤษฎีกา ณ 31 ธ.ค. 2569</p>`;
   dlg.showModal(); lb.scrollTop = 0; lb.focus();
 });
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
